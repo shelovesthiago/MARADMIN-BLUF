@@ -105,10 +105,18 @@ button,input,select{font:inherit}
 .fld select,.fld input{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 12px;min-height:44px;font-size:16px}
 .fld select{min-width:190px}.fld input{width:120px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.lh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:36px 0 14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:36px 0 0;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:10px 14px;min-height:48px;font-weight:600;font-size:15px;cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--amber)}
+.pill{background:var(--amber);color:#1A1405;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700}
+.pill2{color:var(--mute);font-size:13px}
+.udot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:8px;vertical-align:middle;position:relative;top:-2px}
+.svi{color:var(--amber);display:inline-flex}
+.lh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 14px}
 .lh h2{font-size:22px}#cnt{color:var(--mute);font-size:14px}
 .link{background:none;border:0;color:var(--olive2);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px;margin-left:auto}
 .applies{font-size:13px;color:var(--olive2)}
+@media(max-width:560px){.tabs{margin-top:28px}.tab{padding:10px 12px}}
 @media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld select,.fld input{width:100%;min-width:0}.me .tog{grid-column:1/-1}.lh{margin-top:28px}}
 .chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#0F1110;font-weight:600}
@@ -126,6 +134,7 @@ button,input,select{font:inherit}
 .empty{color:var(--mute);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.due{text-align:left}}
 </style>
+  <div class="tabs" id="tabs" role="tablist"><button class="tab" role="tab" data-t="all" aria-selected="true">All</button><button class="tab" role="tab" data-t="unread" aria-selected="false">Unread <span class="pill" id="nu" hidden></span></button><button class="tab" role="tab" data-t="saved" aria-selected="false">Saved <span class="pill2" id="ns"></span></button></div>
   <div class="lh"><h2 id="lt">All messages</h2><span id="cnt"></span><button class="link" id="clr" hidden>Clear filters</button></div>
   <div class="list" id="list"></div>
 </main>
@@ -166,6 +175,36 @@ button,input,select{font:inherit}
 .otext p.li{margin:4px 0;padding-left:18px;position:relative}.otext p.li::before{content:"";position:absolute;left:4px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--olive)}
 .otext p b{color:var(--ink)}
 .otext a{word-break:break-all}
+.dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dnav .sp{flex:1}
+.nb{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--olive2);text-decoration:none;border:1px solid var(--line);border-radius:10px;font-size:15px;white-space:nowrap}
+.nb[aria-disabled=true]{color:#4E544C;border-color:#232723}
+.savebtn{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600;font-size:15px}
+.savebtn[aria-pressed=true]{background:#3A2E0C;border-color:#6B5416;color:#F0C04A}
+@media(max-width:560px){.dnav .back{width:100%}.dnav .sp{display:none}.dnav .savebtn{margin-left:auto}}
+.orig2{margin:0 0 32px;border-top:1px solid var(--line);padding-top:24px}
+.orig2 h2{font-size:20px;margin-bottom:4px}
+.orig2 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.odet{border:1px solid var(--line);border-radius:10px;margin-bottom:18px;background:var(--card)}
+.odet summary{cursor:pointer;padding:10px 16px;min-height:44px;display:flex;align-items:center;color:var(--olive2);font-weight:600;font-size:15px}
+.ohd{padding:0 16px 12px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}.ohd p{margin:8px 0}.ohd b{color:var(--olive2)}
+.obody{--g:38px;font-size:16px;line-height:1.65;color:#D3D6CF}
+.op{display:grid;grid-template-columns:var(--g) minmax(0,1fr);margin:16px 0;padding-left:calc(var(--d,0)*var(--g))}
+.onum{color:var(--mute);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;padding-top:2px}
+.op.deep .onum{color:var(--amber)}
+.ot strong,.oc strong{color:var(--ink)}
+.oc{margin:10px 0;padding-left:calc((var(--d,0) + 1)*var(--g))}
+.oli{position:relative;margin:4px 0;padding-left:calc((var(--d,0) + 1)*var(--g) + 16px)}
+.oli::before{content:"";position:absolute;left:calc((var(--d,0) + 1)*var(--g) + 3px);top:.75em;width:5px;height:5px;border-radius:50%;background:var(--olive)}
+.obody a{overflow-wrap:anywhere}
+@media(max-width:560px){.obody{--g:28px;font-size:15px}}
+.poc{margin:0 0 32px}.poc h2{font-size:20px;margin-bottom:10px}
+.pcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pc small{display:block;color:var(--mute);font-size:13px}
+.pc b{display:block;font-size:17px;margin:2px 0 6px}
+.pc a{display:flex;align-items:center;gap:8px;min-height:40px;overflow-wrap:anywhere;color:var(--olive2)}
+.pc svg{flex:none;color:var(--mute)}
 .share{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 32px}
 .share h2{font-size:18px;margin-bottom:10px}
 .srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -228,6 +267,7 @@ const store={get(k){try{return localStorage.getItem(k)||""}catch(_){return""}},s
 const RANKS={E1:"Pvt",E2:"PFC",E3:"LCpl",E4:"Cpl",E5:"Sgt",E6:"SSgt",E7:"GySgt",E8:"MSgt/1stSgt",E9:"MGySgt/SgtMaj",W1:"WO",W2:"CWO2",W3:"CWO3",W4:"CWO4",W5:"CWO5",O1:"2ndLt",O2:"1stLt",O3:"Capt",O4:"Maj",O5:"LtCol",O6:"Col",O7:"BGen",O8:"MajGen",O9:"LtGen",O10:"Gen"};
 let cat="All";
 
+
 /* ---------- filters ---------- */
 const all=a=>!a||!a.length||a.includes("All");
 function rankOK(m,R){if(!R||all(m.ranks))return true;if(R==="O7")return m.ranks.some(x=>/^O(7|8|9|10)$/.test(x));return m.ranks.includes(R)}
@@ -263,22 +303,34 @@ function feat(){
   $("#feat").innerHTML=f.pending?`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>The plain-English summary is being written. Tap to read the original.</p></div>`:`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
 <div class="box" style="grid-template-columns:minmax(0,1fr);margin:0"><div><h4>Who it affects</h4><p>${esc(f.who)}</p></div><div style="border-left:0;border-top:1px solid var(--line)"><h4>What to do</h4><p>${esc(f.act)}</p></div><div class="dl" style="border-left:0;border-top:1px solid var(--line)"><h4>Deadline</h4>${dlHTML(f)}</div></div>`;
 }
+let tab="all",cur=[];
+const getSet=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||"[]"))}catch(_){return new Set()}};
+const putSet=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch(_){}};
+const seen=getSet("bluf-seen"),saved=getSet("bluf-saved");
+const isUnread=m=>!seen.has(m.id)&&left(m.date)>=-30;
+const BM=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/></svg>`;
+const BMO=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function counts(){const u=D.filter(isUnread).length;$("#nu").textContent=u||"";$("#nu").hidden=!u;$("#ns").textContent=saved.size||""}
 function list(){
   const {q,R,M,a}=state();
   const active=!!(q||R||M||a||cat!=="All");
-  const r=D.filter(m=>(cat==="All"||(m.cat||"Other")===cat)&&(!a||m.action===true)&&rankOK(m,R)&&mosOK(m,M)&&qOK(m,q));
-  $("#feat").style.display=active?"none":"";
+  cur=D.filter(m=>(cat==="All"||(m.cat||"Other")===cat)&&(!a||m.action===true)&&rankOK(m,R)&&mosOK(m,M)&&qOK(m,q)&&(tab!=="unread"||isUnread(m))&&(tab!=="saved"||saved.has(m.id)));
+  $("#feat").style.display=active||tab!=="all"?"none":"";
   $("#clr").hidden=!active;
   const who=[R&&RANKS[R],M&&M.length>=2&&"MOS "+M].filter(Boolean).join(" · ");
-  $("#lt").textContent=q?"Search results":who?"Messages for "+who:"All messages";
-  $("#cnt").textContent=r.length+(r.length===1?" message":" messages");
-  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="/#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div><h3>${esc(m.t)}</h3><p>${m.pending?"Plain-English summary coming soon.":esc(m.who)}</p></div>${due(m)}</a>`).join(""):`<div class="empty">No messages match. Try another word, or clear the filters.</div>`;
+  $("#lt").textContent=q?"Search results":who?"Messages for "+who:tab==="unread"?"Unread messages":tab==="saved"?"Saved messages":"All messages";
+  $("#cnt").textContent=cur.length+(cur.length===1?" message":" messages");
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+  counts();
+  const empty=tab==="saved"&&!saved.size?"Nothing saved yet. Tap Save on any message to keep it here.":tab==="unread"&&!active?"You're caught up. Nothing new from the last 30 days.":"No messages match. Try another word, or clear the filters.";
+  $("#list").innerHTML=cur.length?cur.map(m=>`<a class="row" href="/#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span>${saved.has(m.id)?`<span class="svi" title="Saved">${BM}</span>`:""}</div><h3>${isUnread(m)?`<span class="udot" title="Unread"></span>`:""}${esc(m.t)}</h3><p>${m.pending?"Plain-English summary coming soon.":esc(m.who)}</p></div>${due(m)}</a>`).join(""):`<div class="empty">${empty}</div>`;
 }
 function chips(){
   const cats=["All",...new Set(D.map(m=>m.cat||"Other"))];
   $("#chips").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.t;list()});
 let qt;$("#q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(list,120)});
 $("#act").addEventListener("change",list);
 $("#rank").addEventListener("change",()=>{store.set("bluf-rank",$("#rank").value);list()});
@@ -293,27 +345,78 @@ function linkify(s){
     .replace(/\b([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})\b/gi,'<a href="mailto:$1">$1</a>')
     .replace(/\bMARADMIN(?:S)?\s+(\d{3})[\/-](\d{2})\b/g,(x,a,b)=>{const id="m-"+a+"-"+b;return D.some(m=>m.id===id)?`<a href="/#${id}">${x}</a>`:`<a href="https://www.marines.mil/News/Messages/MARADMINS/">${x}</a>`});
 }
-function fmtOrig(t){
-  const H="MSGID|SUBJ|REF|AMPN|NARR|POC|GENTEXT|RMKS|PASSING INSTRUCTIONS";
-  const NUM=/^(\d{1,2}\.(?:[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?|\d{1,2}\.)*)\s+(.*)$/;
+const HDR="MSGID|SUBJ|REF|AMPN|NARR|POC|GENTEXT|RMKS|PASSING INSTRUCTIONS";
+const NUM=/^(\d{1,2}\.(?:[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?|\d{1,2}\.)*)\s+(.*)$/;
+function blocksOf(t){
   let s=String(t).replace(/\r/g,"").replace(/\t/g,"  ");
-  s=s.replace(new RegExp("(//)[ ]*(?=("+H+")/)","g"),"$1\n");
-  s=s.replace(/(GENTEXT\/[A-Z ]+\/)\s*(?=\d{1,2}\.)/g,"$1\n");
+  s=s.replace(new RegExp("(//)[ ]*(?=("+HDR+")/)","g"),"$1\n");
+  s=s.replace(/(GENTEXT\/[A-Z ]+\/|RMKS\/)\s*(?=\d{1,2}\.)/g,"$1\n");
   s=s.replace(/([^\n]) +(?=\d{1,2}\.(?:[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?|\d{1,2}\.)*\s+[A-Z(])/g,"$1\n");
-  const blocks=[];let cur=null;
+  const out=[];let c=null;
   for(const raw of s.split("\n")){
-    if(!raw.trim()){cur=null;continue}
+    if(!raw.trim()){c=null;continue}
     const ind=/^\s{2,}/.test(raw),line=raw.trim();
-    const starts=ind||new RegExp("^("+H+")/").test(line)||NUM.test(line)||/^Note \d+:/i.test(line)||/^MARADMINS? \d{3}\/\d{2}\b/.test(line)||/^(UNCLASSIFIED|[RPOZ] \d{6}Z)/.test(line);
-    if(!cur||starts){cur={ind,text:line};blocks.push(cur)}else cur.text+=" "+line;
+    const starts=ind||new RegExp("^("+HDR+")/").test(line)||NUM.test(line)||/^Note \d+:/i.test(line)||/^MARADMINS? \d{3}\/\d{2}\b/.test(line)||/^(UNCLASSIFIED|[RPOZ] \d{6}Z)/.test(line);
+    if(!c||starts){c={ind,text:line};out.push(c)}else c.text+=" "+line;
   }
-  return blocks.map(b=>{
-    const x=b.text,head=x.match(new RegExp("^("+H+")/(.*)$")),num=x.match(NUM);
-    if(head)return `<p class="oh"><b>${head[1]}/</b>${linkify(esc(head[2]))}</p>`;
-    if(num){const d=Math.max(0,Math.min(3,(num[1].match(/[.(]/g)||[]).length-1));return `<p style="--d:${d}"><b>${esc(num[1])}</b> ${linkify(esc(num[2]))}</p>`}
-    if(b.ind)return `<p class="li">${linkify(esc(x))}</p>`;
-    return `<p>${linkify(esc(x))}</p>`;
-  }).join("");
+  return out;
+}
+function lead(x){
+  if(/^[A-Z][A-Za-z ,&\/()'-]{1,40}\.?$/.test(x)&&x.split(/\s+/).length<=5)return `<strong>${esc(x)}</strong>`;
+  const m=x.match(/^([A-Z][A-Za-z&\/' -]{2,30}\.)\s+(.{15,})$/);
+  if(m&&m[1].split(/\s+/).length<=3)return `<strong>${esc(m[1])}</strong> ${linkify(esc(m[2]))}`;
+  return linkify(esc(x));
+}
+function original(t){
+  const bl=blocksOf(t),head=[],body=[],pocs=[];let inBody=false,d=0,refs=0;
+  for(const b of bl){
+    let x=b.text;
+    const g=x.match(/^(GENTEXT\/[A-Z ]+\/|RMKS\/)\s*(.*)$/);
+    if(g){inBody=true;x=g[2];if(!x)continue}
+    if(!inBody){
+      const h=x.match(new RegExp("^("+HDR+")/(.*)$"));
+      if(h&&h[1]==="POC")pocs.push(h[2]);
+      if(h&&h[1]==="REF")refs++;
+      head.push(h?`<p><b>${h[1]}/</b>${linkify(esc(h[2]))}</p>`:`<p>${linkify(esc(x))}</p>`);
+      continue;
+    }
+    const n=x.match(NUM);
+    if(n){const tk=n[1].match(/\d{1,2}\.|[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?/g)||[n[1]];d=Math.min(3,tk.length-1);
+      body.push(`<div class="op${d?" deep":""}" style="--d:${d}"><span class="onum">${esc(tk[tk.length-1])}</span><div class="ot">${lead(n[2])}</div></div>`);continue}
+    const note=x.match(/^(Note \d+:)\s*(.*)$/i);
+    if(note){body.push(`<p class="oc" style="--d:${d}"><strong>${esc(note[1])}</strong> ${linkify(esc(note[2]))}</p>`);continue}
+    if(b.ind){body.push(`<p class="oli" style="--d:${d}">${linkify(esc(x))}</p>`);continue}
+    body.push(`<p class="oc" style="--d:${d}">${linkify(esc(x))}</p>`);
+  }
+  return{head:head.join(""),body:body.join(""),refs,pocs};
+}
+const RK={PVT:"Pvt",PFC:"PFC",LCPL:"LCpl",CPL:"Cpl",SGT:"Sgt",SSGT:"SSgt",GYSGT:"GySgt",MSGT:"MSgt","1STSGT":"1stSgt",MGYSGT:"MGySgt",SGTMAJ:"SgtMaj",WO:"WO",CWO2:"CWO2",CWO3:"CWO3",CWO4:"CWO4",CWO5:"CWO5","2NDLT":"2ndLt","1STLT":"1stLt",CAPT:"Capt",MAJ:"Maj",LTCOL:"LtCol",COL:"Col",BGEN:"BGen",MAJGEN:"MajGen",LTGEN:"LtGen",GEN:"Gen",MR:"Mr.","MR.":"Mr.",MS:"Ms.","MS.":"Ms.",MRS:"Mrs.","MRS.":"Mrs.",DR:"Dr.","DR.":"Dr.",LT:"Lt",LCDR:"LCDR",CDR:"CDR",CAPTUSN:"CAPT",HM1:"HM1",HMC:"HMC"};
+const tc=s=>s.toLowerCase().replace(/(^|[\s'.-])([a-z])/g,(x,a,b)=>a+b.toUpperCase());
+function parsePOC(raw){
+  const r=raw.replace(/\/\/\s*$/,"").trim();
+  const email=(r.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||"";
+  const phone=(r.match(/(?:\(?\d{3}\)?[-. ]?)?\d{3}[-. ]\d{4}/)||[])[0]||"";
+  const parts=r.split("/").map(s=>s.trim()).filter(Boolean);
+  let unit="",rank="",name="";
+  const free=[];
+  for(const p of parts){
+    if(/^UNIT:/i.test(p)){unit=p.replace(/^UNIT:\s*/i,"");continue}
+    if(/[:@]/.test(p)||/\d{3}[-. ]\d{4}/.test(p))continue;
+    free.push(p);
+  }
+  for(const p of free){
+    const w=p.split(/\s+/),k=w[0].toUpperCase();
+    if(!rank&&RK[k]&&w.length===1){rank=RK[k];continue}
+    if(!name){if(RK[k]&&w.length>1){rank=RK[k];name=w.slice(1).join(" ")}else name=p;continue}
+    if(!unit)unit=p;
+  }
+  return{rank,name:name?tc(name):"",unit,email:email.toLowerCase(),phone,raw:r};
+}
+function pocCards(list){
+  if(!list.length)return"";
+  return `<section class="poc"><h2>Questions? Contact</h2><div class="pcs">${list.map(raw=>{const p=parsePOC(raw);
+    if(!p.email&&!p.phone)return `<div class="pc"><p>${linkify(esc(p.raw))}</p></div>`;
+    return `<div class="pc">${p.unit?`<small>${esc(p.unit)}</small>`:""}<b>${esc([p.rank,p.name].filter(Boolean).join(" ")||"Point of contact")}</b>${p.email?`<a href="mailto:${esc(p.email)}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>${esc(p.email)}</a>`:""}${p.phone?`<a href="tel:${esc(p.phone.replace(/\D/g,""))}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${esc(p.phone)}</a>`:""}</div>`}).join("")}</div></section>`;
 }
 
 /* ---------- QR ---------- */
@@ -327,15 +430,21 @@ async function showQR(m){
 
 /* ---------- detail ---------- */
 function detail(m){
-  const head=`<a class="back" href="/#home">← All messages</a>
+  seen.add(m.id);putSet("bluf-seen",seen);
+  const nav=cur.some(x=>x.id===m.id)?cur:D,i=nav.findIndex(x=>x.id===m.id),nw=nav[i-1],od=nav[i+1];
+  const nb=(x,txt,cls)=>x?`<a class="nb ${cls}" href="/#${x.id}">${txt}</a>`:`<span class="nb ${cls}" aria-disabled="true">${txt}</span>`;
+  const sv=saved.has(m.id);
+  const head=`<div class="dnav"><a class="back" href="/#home">← All messages</a><span class="sp"></span>${nb(nw,"‹ Newer","pv")}${nb(od,"Older ›","nx")}<button class="savebtn" id="sv" aria-pressed="${sv}">${sv?BM:BMO}<span>${sv?"Saved":"Save"}</span></button></div>
   <div class="meta"><span class="mono num">MARADMIN ${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div>
   <h1>${esc(m.t)}</h1>`;
   const src=`<a class="btn ghost" style="text-decoration:none" href="${esc(m.url)}">Read MARADMIN ${esc(m.n)} on marines.mil</a>`;
-  const orig=`<details class="orig"><summary><span>Full original message<small>${m.orig?"Exactly as published, spaced out so it's easier to read":"Not loaded yet. Use the marines.mil link for now."}</small></span></summary><div class="otext">${m.orig?fmtOrig(m.orig):`<p>The original text will show here after the next update.</p>`}</div></details>`;
+  const O=m.orig?original(m.orig):null;
+  const orig=`<section class="orig2"><h2>Original message</h2><p class="sub">${O?"Exactly as published. Only the spacing is changed.":"Not loaded yet. Use the marines.mil link for now."}</p>${O?`${O.head?`<details class="odet"><summary>Message header${O.refs?` and references (${O.refs})`:""}</summary><div class="ohd">${O.head}</div></details>`:""}<div class="obody">${O.body}</div>`:""}</section>`;
+  const poc=O?pocCards(O.pocs):"";
   const share=`<section class="share"><h2>Share this message</h2><div class="srow"><span class="slink" id="sl">${esc(shortUrl(m).replace(/^https?:\/\//,""))}</span><button class="btn" id="cl">Copy link</button><button class="btn ghost" id="qb">QR code</button></div>
   <div class="qrwrap" id="qrw"><div class="qrimg" id="qri"></div><p>MARADMIN ${esc(m.n)}: ${esc(m.t)}</p><p>${esc(shortUrl(m).replace(/^https?:\/\//,""))}</p><button class="btn ghost noprint" id="pr">Print QR code</button></div></section>`;
   if(m.pending){
-    $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`+orig+share;
+    $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`+poc+share+orig;
   }else{
     const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
     $("#det").innerHTML=head+`<p class="applies">Applies to: ${esc(applies(m))}</p>
@@ -344,10 +453,11 @@ function detail(m){
   <section class="sec"><h2>Bottom line</h2><p>${esc(m.sum)}</p></section>
   <section class="sec"><h2>Key points</h2><ul>${(m.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
   <section class="sec"><div class="brief"><div class="bh"><h2 style="margin:0">Formation brief</h2><span>About ${secs} seconds to read aloud</span></div><p id="bt">${esc(m.brief)}</p>
-  <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>`+orig+share+`
+  <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>`+poc+share+orig+`
   <div class="src">${src}<span>AI summary. It can be wrong, so check the original before you act.</span></div>`;
     $("#cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(m.brief);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the text to copy"}});
   }
+  $("#sv").addEventListener("click",e=>{const b=e.currentTarget,on=!saved.has(m.id);on?saved.add(m.id):saved.delete(m.id);putSet("bluf-saved",saved);b.setAttribute("aria-pressed",on);b.innerHTML=(on?BM:BMO)+`<span>${on?"Saved":"Save"}</span>`;counts()});
   $("#cl").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(shortUrl(m));e.target.textContent="Copied"}catch(_){e.target.textContent="Select the link to copy"}});
   $("#qb").addEventListener("click",()=>showQR(m));
   $("#pr").addEventListener("click",()=>{document.body.classList.add("printqr");try{window.print()}finally{setTimeout(()=>document.body.classList.remove("printqr"),500)}});
@@ -363,7 +473,7 @@ function route(){
   const v=m?"detail":(h==="about"?"about":"home");
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v));
   document.querySelectorAll(".nav a").forEach(a=>{const on=a.dataset.v===v||(v==="detail"&&a.dataset.v==="home");on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  if(m){detail(m);document.title="MARADMIN "+m.n+" · BLUF"}else document.title="BLUF";
+  if(m){detail(m);document.title="MARADMIN "+m.n+" · BLUF"}else{document.title="BLUF";if(D.length&&v==="home")list()}
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
