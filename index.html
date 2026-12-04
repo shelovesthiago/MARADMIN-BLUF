@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLUF</title>
+<meta name="description" content="BLUF: bottom line up front on every MARADMIN. Who it affects, what to do, and the deadline, in plain English. Unofficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, direct, like a good NCO passing the word.
+   IDEA: a field brief / message traffic board, decoded.
+   PICTURE: the latest message as a big brief card with the Who/Action/Deadline box.
+   COLOUR and TYPE: near-black, olive, amber for deadlines; Plex Sans + Plex Mono for message numbers.
+   LAYOUT: header, featured brief, filterable feed; detail and about views by hash. */
+:root{color-scheme:dark;--bg:#0F1110;--card:#1A1D1A;--card2:#222621;--line:#2E332D;--ink:#E8EAE4;--mute:#9BA197;--olive:#8A9A5B;--olive2:#A9B97A;--amber:#E0A526;--red:#D9644A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--olive2)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:#0B0D0C;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{font-size:20px;letter-spacing:-.01em}
+.brand small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.nav{display:flex;gap:4px}
+.nav a{color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=page]{color:var(--ink);background:var(--card)}
+.unoff{background:#2A2410;color:#E9C46A;font-size:13px;text-align:center;padding:6px 16px}
+</style>
+<div class="unoff">Unofficial. Not affiliated with the USMC or DoD. Always read the original message.</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="#1A1D1A" stroke="#8A9A5B"/><path d="M8 12h18M8 17h13M8 22h9" stroke="#A9B97A" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="22" r="3" fill="#E0A526"/></svg>
+    <span><b>BLUF</b><small>Bottom line up front on every MARADMIN</small></span>
+  </a>
+  <nav class="nav"><a href="#home" data-v="home">Messages</a><a href="#about" data-v="about">About</a></nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{padding:clamp(24px,4vw,48px) 0 8px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);max-width:18ch}
+.hero p{color:var(--mute);max-width:60ch;margin:12px 0 0;font-size:17px}
+.sample{font-size:13px;color:var(--mute);margin:18px 0 0}
+.feat{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);text-decoration:none;color:inherit}
+.feat:hover{border-color:var(--olive)}
+.feat h2{font-size:clamp(24px,3vw,32px);margin:10px 0 12px}
+.feat p{color:#C9CDC4;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.num{color:var(--olive2);font-size:14px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--mute)}
+.new{background:var(--olive);color:#0F1110;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="home" class="view wrap">
+  <section class="hero">
+    <h1>The word from HQMC, without the message-traffic headache.</h1>
+    <p>Every new MARADMIN boiled down to who it affects, what you need to do, and by when, plus a script you can read at formation.</p>
+    <p class="sample">Real MARADMINs from marines.mil. These summaries are drafts, so check the original before you act.</p>
+  </section>
+  <a class="feat" id="feat" href="#"></a>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
+.tools h2{font-size:22px;margin-right:auto}
+.search{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;width:min(320px,100%);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#0F1110;font-weight:600}
+.tog{display:flex;align-items:center;gap:8px;color:var(--mute);min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--amber)}
+.list{display:grid;gap:12px;padding-bottom:56px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:inherit}
+.row:hover{border-color:var(--olive)}
+.row h3{font-size:18px;margin:6px 0 4px;font-weight:600}
+.row p{margin:0;color:var(--mute);font-size:15px}
+.due{text-align:right;white-space:nowrap}
+.due b{display:block;font-size:20px;color:var(--amber)}
+.due span{font-size:13px;color:var(--mute)}
+.due.none b{color:var(--mute);font-size:15px;font-weight:500}
+.empty{color:var(--mute);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.due{text-align:left}}
+</style>
+  <div class="tools">
+    <h2>All messages</h2>
+    <label class="tog"><input type="checkbox" id="act"> Action required only</label>
+    <input class="search" id="q" type="search" placeholder="Search: TA, board, bonus…" aria-label="Search messages">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<style>
+.det{padding:clamp(20px,4vw,44px) 0 64px;max-width:860px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none}
+.det h1{font-size:clamp(28px,4vw,40px);margin:12px 0 18px}
+.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--olive);border-radius:14px;overflow:hidden;margin:8px 0 32px}
+.box>div{padding:18px 20px;background:var(--card)}
+.box>div+div{border-left:1px solid var(--line)}
+.box h4{margin:0 0 6px;font-size:13px;color:var(--olive2);font-weight:600}
+.box p{margin:0;font-size:16px}
+.box .dl{background:#231E0E}
+.box .dl h4{color:var(--amber)}
+.box .dl span{display:block;font-size:14px;color:#D8C79A}
+.box .dl strong{display:block;font-size:24px;color:var(--amber);line-height:1.2}
+@media(max-width:680px){.box{grid-template-columns:minmax(0,1fr)}.box>div+div{border-left:0;border-top:1px solid var(--line)}}
+.sec{margin:0 0 32px}
+.sec h2{font-size:20px;margin-bottom:10px}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:6px 0}
+.brief{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:20px 22px}
+.brief .bh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.brief .bh span{color:var(--mute);font-size:14px}
+.brief p{margin:0;font-size:18px;line-height:1.6}
+.btn{background:var(--olive);color:#0F1110;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--olive2);border:1px solid var(--olive)}
+.src{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:14px}
+.src a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<main id="detail" class="view wrap"><article class="det" id="det"></article></main>
+
+<style>
+.about{padding:clamp(24px,4vw,48px) 0 64px;max-width:760px}
+.about h1{font-size:clamp(30px,4.4vw,44px);margin-bottom:16px}
+.about h2{font-size:20px;margin:32px 0 8px}
+.about p,.about li{color:#C9CDC4}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.steps b{display:block;color:var(--olive2);margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.warn{background:#231E0E;border:1px solid #5A4813;border-radius:12px;padding:18px 20px;color:#E9D7A5}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0 32px}
+</style>
+<main id="about" class="view wrap"><section class="about">
+  <h1>About BLUF</h1>
+  <p>MARADMINs are written for staff sections, not for the Marine who actually has to act on them. BLUF reads every new message and turns it into three things: who it affects, what they need to do, and the deadline. Each one also gets a short script an NCO can read out at formation.</p>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><b>1. Pull</b><span>New MARADMINs will be pulled from marines.mil several times a day (coming soon).</span></div>
+    <div><b>2. Decode</b><span>Each message is summarized in plain English and the deadlines are pulled out.</span></div>
+    <div><b>3. Post</b><span>The summary goes up with a link to the full original.</span></div>
+  </div>
+  <h2>Read the original</h2>
+  <div class="warn">This site is unofficial and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense. Summaries are made with AI and can be wrong. Before you act on anything, especially eligibility rules and deadlines, read the original MARADMIN and check with your chain of command or career planner.</div>
+  <h2>Found a mistake?</h2>
+  <p>Error reporting is coming in a later version. Each message page will have a "Report an error" button.</p>
+</section></main>
+
+<footer><div class="wrap">BLUF · Unofficial MARADMIN summaries · Source messages: <a href="https://www.marines.mil/News/Messages/MARADMINS/">marines.mil</a></div></footer>
+
+<script>
+{
+const D=[
+ {id:"m-413-26",n:"413/26",date:"2026-09-14",cat:"Family",t:"Update on reimbursement of spouse relicensing, recertification and business costs",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4600361/update-on-reimbursement-of-qualifying-spouse-relicensingrecertification-costs-a/",
+  sum:"If you PCS and your spouse has to get relicensed or move their business, the Marine Corps will pay you back up to $1,000 for licensing costs and up to $1,000 for business costs.",
+  who:"Active duty and Active Reserve Marines who PCS with their spouse to a new state, territory or OCONUS base",act:"Submit a NAVMC 11116 through IPAC with your PCS orders, DD 1351-2 and receipts.",action:true,dl:null,dlText:"Within 24 months",dlSub:"of your PCS orders' effective date",
+  pts:["The spouse must get licensed or certified in the same profession at the new duty station, or move a business they already owned.","Licensing costs count for orders executed after 1 Oct 2022. Business costs count for orders issued on or after 22 Dec 2023.","Bring the old license or proof of the business, the new license, and receipts for every fee you claim.","Failed license attempts, travel to a testing site, and separation or retirement orders don't qualify.","The payment shows up as a credit on your pay. The program runs through 31 Dec 2029.","This replaces MARADMIN 074/25."],
+  brief:"Married Marines, listen up. If you PCS'd and your spouse had to get relicensed or move their business, you can get up to a thousand dollars back for licensing and another thousand for business costs. Take your orders, your DD 1351-2 and the receipts to IPAC. You've got 24 months from your PCS to file. Your local Family Member Employment Assistance office can help."},
+ {id:"m-411-26",n:"411/26",date:"2026-09-11",cat:"Career",t:"Second round of the USMC Innovation Challenge",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4598975/announcement-of-the-second-round-of-the-usmc-innovation-challenge/",
+  sum:"Round two of the USMC Innovation Challenge is open. This round wants Power Platform tools that make Commanding General's Inspection Program (CGIP) functional areas easier to manage.",
+  who:"Any Marine or DON civilian. Sponsors must be O-4 or E-8 and above.",act:"Optional: register on the Innovation Challenge portal, build a team, and submit a solution.",action:false,dl:null,dlText:"No set deadline",dlSub:"Timelines will be posted on the portal",
+  pts:["Round two focuses on CGIP functional areas using the M365 Power Platform. Other topics are accepted but get lower priority.","The challenge runs on the unclassified network only.","Commands can submit problems for teams to solve.","Awards and money are decided by the USMC Innovation Council and depend on funding.","Anything you build for the challenge becomes Marine Corps property."],
+  brief:"If you're good with Power Apps or Excel automation, round two of the Innovation Challenge is open. The focus is making CGIP inspections easier. Sign up on the portal, build a team, and get a major or first sergeant to sponsor you. There could be awards and money, but whatever you build belongs to the Marine Corps."},
+ {id:"m-402-26",n:"402/26",date:"2026-08-28",cat:"Uniforms",t:"Wear of class rings in uniforms",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4584800/wear-of-class-rings-in-uniforms/",
+  sum:"You can now wear a college or commissioning-source class ring together with your wedding ring in uniform. The change took effect immediately.",
+  who:"All Marines",act:"Nothing required. This is for your information.",action:false,dl:null,dlText:"None",dlSub:"In effect now",
+  pts:["The usual rule is still one inconspicuous ring per hand.","The exception is a wedding ring worn with an engagement ring or with a class ring on the same finger. That counts as one ring.","Rings go at the base of the finger.","This updates paragraph 1004.5.a of the uniform regulations (MCO 1020.34H)."],
+  brief:"Quick uniform update: you can now wear your college or academy class ring with your wedding ring. Both on the same finger count as one ring. Otherwise it's still one ring per hand, and keep it low-key."},
+ {id:"m-393-26",n:"393/26",date:"2026-08-25",cat:"Admin",t:"Identity proofing and vetting for CAC issuance",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4582658/identity-proofing-and-vetting-for-common-access-card-cac-issuance/",
+  sum:"About 21,584 Marines' DEERS records were still missing identity documents as of July 2026. If yours is one of them, your CAC could be cancelled until you fix it.",
+  who:"Marines who got an email from DMDC (sent since Jan 2026) saying their DEERS record is missing ID documents",act:"Go to a RAPIDS/ID card office in person with 2 original ID documents and have them scanned into DEERS.",action:true,dl:null,dlText:"No set date",dlSub:"Your CAC is at risk until you fix it",
+  pts:["You need two original, unexpired IDs. At least one must be a government photo ID, and your CAC doesn't count.","Passports, birth certificates and driver's licenses are on the approved list at cac.mil.","If your IDs show different names, bring proof of the name change.","DMDC sent the notices to the government or personal email listed in DEERS, so check both."],
+  brief:"Check your email, both your government and personal accounts, for a message from DMDC. Over 20,000 Marines are missing ID documents in DEERS, and their CACs can get cancelled. If you got that email, go to the ID card office with two original IDs, like a passport and a driver's license. Your CAC doesn't count. Don't wait until your CAC stops working."},
+ {id:"m-384-26",n:"384/26",date:"2026-08-21",cat:"Training",t:"Implementation of mandatory annual mask fit testing",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4580086/implementation-of-mandatory-annual-mask-fit-testing/",
+  sum:"Every Marine now has to pass a gas mask fit and seal test every year. Going through the gas chamber (IPECE) counts, and you have to be clean-shaven where the mask seals.",
+  who:"All Marines, active and reserve",act:"Complete a mask fit and seal test (or IPECE) each fiscal year, clean-shaven where the mask seals.",action:true,dl:null,dlText:"Once each fiscal year",dlSub:"Tracked in MCTIMS",
+  pts:["The minimum is a negative pressure seal check in a correctly sized M50 or M53A1.","Passing IPECE (the gas chamber) counts as your fit test.","It's recorded in MCTIMS as \"Annual Mask Fit Training,\" marked TRAINED, UNTRAINED or FAILED.","If you didn't test in the last annual period, you show as FAILED.","Commanders had to submit compliance plans by 30 Sep 2026 for active duty units and 31 Dec 2026 for reserve units."],
+  brief:"Everyone has to pass a mask fit and seal test every year now, and it gets tracked in MCTIMS. Going through the gas chamber counts. Show up clean-shaven, because no seal means no pass. Watch for chamber dates from your CBRN NCO and don't miss yours."},
+ {id:"m-383-26",n:"383/26",date:"2026-08-21",cat:"Medical",t:"2026-27 influenza vaccine guidance",
+  url:"https://www.marines.mil/News/Messages/Messages-Display/Article/4579805/2026-27-influenza-vaccine-guidance-for-active-and-reserve-components/",
+  sum:"The flu shot is optional for most Marines this year. It's still required for specific groups, and those Marines need it by 15 December.",
+  who:"Required: entry-level training, healthcare personnel with patient contact, Marines deploying where the theater requires it, MCSFR and CBIRF. Optional for everyone else.",act:"If you're in a required group, get vaccinated or have an approved exemption on file.",action:true,dl:"2026-12-15",dlSub:"Required active duty personnel",
+  pts:["Most Marines can choose whether to get the shot this year.","If you join a unit that requires it, you have 30 days from your report date.","If you got it at a retail pharmacy, bring the date, vaccine name, manufacturer, lot number and expiration date by your next duty day.","FluMist you gave yourself from a pharmacy doesn't count.","Medical exemptions need a provider's sign-off. Religious exemptions follow SECNAVINST 1730.8B."],
+  brief:"Flu shot update: for most of us it's optional this year. If you're CBIRF, Security Force Regiment, healthcare with patient contact, or deploying somewhere that requires it, you need it by 15 December. Got it at a pharmacy? Bring the lot number and paperwork by your next duty day."}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>parse(s).toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric"});
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const left=s=>Math.round((parse(s)-today())/864e5);
+const leftTxt=s=>{const n=left(s);return n<0?"Past due":n===0?"Due today":n+" days left"};
+const dlHTML=m=>m.dl?`<strong>${fmt(m.dl)}</strong><span>${leftTxt(m.dl)}${m.dlSub?" · "+esc(m.dlSub):""}</span>`:`<strong style="font-size:19px">${esc(m.dlText)}</strong><span>${esc(m.dlSub||"")}</span>`;
+const cats=["All",...new Set(D.map(m=>m.cat))];
+let cat="All";
+const f=D[0];
+$("#feat").href="#"+f.id;
+$("#feat").innerHTML=`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span></div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
+<div class="box" style="grid-template-columns:minmax(0,1fr);margin:0"><div><h4>Who it affects</h4><p>${esc(f.who)}</p></div><div style="border-left:0;border-top:1px solid var(--line)"><h4>What to do</h4><p>${esc(f.act)}</p></div><div class="dl" style="border-left:0;border-top:1px solid var(--line)"><h4>Deadline</h4>${dlHTML(f)}</div></div>`;
+$("#chips").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+function list(){
+  const q=$("#q").value.trim().toLowerCase(),a=$("#act").checked;
+  const r=D.filter(m=>(cat==="All"||m.cat===cat)&&(!a||m.action)&&(!q||(m.t+m.sum+m.who+m.n).toLowerCase().includes(q)));
+  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span><span class="tag">${esc(m.cat)}</span></div><h3>${esc(m.t)}</h3><p>${esc(m.who)}</p></div>
+  <div class="due ${m.dl?"":"none"}">${m.dl?`<b>${fmt(m.dl)}</b><span>${leftTxt(m.dl)}</span>`:`<b>${esc(m.dlText)}</b><span>${m.action?"Action required":"Info only"}</span>`}</div></a>`).join(""):`<div class="empty">No messages match. Try a different search or category.</div>`;
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
+$("#q").addEventListener("input",list);$("#act").addEventListener("change",list);
+function detail(m){
+  const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
+  $("#det").innerHTML=`<a class="back" href="#home">← All messages</a>
+  <div class="meta"><span class="mono num">MARADMIN ${esc(m.n)}</span><span>${fmt(m.date)}</span><span class="tag">${esc(m.cat)}</span></div>
+  <h1>${esc(m.t)}</h1>
+  <div class="box"><div><h4>Who it affects</h4><p>${esc(m.who)}</p></div><div><h4>What to do</h4><p>${esc(m.act)}</p></div>
+  <div class="dl"><h4>Deadline</h4>${dlHTML(m)}</div></div>
+  <section class="sec"><h2>Bottom line</h2><p>${esc(m.sum)}</p></section>
+  <section class="sec"><h2>Key points</h2><ul>${m.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
+  <section class="sec"><div class="brief"><div class="bh"><h2 style="margin:0">Formation brief</h2><span>About ${secs} seconds to read aloud</span></div><p id="bt">${esc(m.brief)}</p>
+  <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>
+  <div class="src"><a class="btn ghost" style="text-decoration:none" href="${esc(m.url)}">Read MARADMIN ${esc(m.n)} on marines.mil</a><span>AI summary. It can be wrong, so check the original before you act.</span></div>`;
+  $("#cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(m.brief);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the text to copy"}});
+}
+function route(){
+  const h=location.hash.slice(1)||"home",m=D.find(x=>x.id===h);
+  const v=m?"detail":(h==="about"?"about":"home");
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v));
+  document.querySelectorAll(".nav a").forEach(a=>a.toggleAttribute("aria-current",(a.dataset.v===v)||(v==="detail"&&a.dataset.v==="home")));
+  document.querySelectorAll(".nav a[aria-current]").forEach(a=>a.setAttribute("aria-current","page"));
+  if(m)detail(m);
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+list();route();
+}
+</script>
+</body>
+</html>
