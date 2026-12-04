@@ -15,7 +15,11 @@ Bottom line up front on every MARADMIN. BLUF turns new Marine Corps administrati
 
 - `index.html`: the site. It loads its messages from `data/maradmins.json`.
 - `data/maradmins.json`: every summarized message
-- `scripts/update.mjs`: the updater (no npm packages needed)
+- `data/acronyms.json`: the acronym glossary for tap/hover definitions (edit freely)
+- `data/cutting-scores.json`: Cpl/Sgt cutting scores, filled in by `scripts/cutting-scores.mjs`
+- `data/volunteer.json`: volunteer listings by duty station (edit by hand)
+- `scripts/update.mjs`: the MARADMIN updater (no npm packages needed)
+- `scripts/cutting-scores.mjs`: pulls cutting scores from the Manpower promotions page
 - `.github/workflows/update.yml`: the 6-hour schedule
 - `vercel.json`: makes short links like `/585-26` open that message
 - Icons: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`
