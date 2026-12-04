@@ -97,22 +97,49 @@ const haveUrls = new Set(data.map(m => m.url));
 const links = findLinks(await get(LIST_URL)).filter(u => !haveUrls.has(u)).slice(0, 25);
 console.log(`Found ${links.length} links not yet in the data`);
 
-let added = 0;
-for (const url of links) {
-  if (added >= MAX_NEW) break;
+const ACR = /\b(fy\d*|usmc|dod|don|mos|pmos|pme|pcs|ta|cac|srb|ipac|hqmc|smcr|irr|ird|sncos?|ncos?|ito|cgip|mctims|deers|ipece|cbrn)\b/gi;
+const niceTitle = t => t.toLowerCase().replace(/^\s*\w/, c => c.toUpperCase()).replace(ACR, w => w.toUpperCase());
+
+// 1. Retry messages whose summary failed on an earlier run.
+let added = 0, fixed = 0;
+for (const m of data.filter(m => m.pending)) {
+  if (added + fixed >= MAX_NEW) break;
   try {
-    const msg = parseMessage(await get(url), url);
-    if (!msg.num || !msg.date) { console.log(`Skip (could not read number/date): ${url}`); continue; }
-    if (have.has(msg.num)) continue;
+    const msg = parseMessage(await get(m.url), m.url);
     const s = await summarize(msg);
-    data.push({ id: "m-" + msg.num.replace("/", "-"), n: msg.num, date: msg.date, url, ...s });
-    have.add(msg.num); added++;
+    delete m.pending;
+    Object.assign(m, s);
+    fixed++;
+    console.log(`Summarized pending ${m.n}: ${s.t}`);
+  } catch (e) {
+    console.error(`Still pending ${m.n}: ${e.message}`);
+  }
+}
+
+// 2. New messages. If the summary fails, save it as "Summary coming" and retry next run.
+for (const url of links) {
+  if (added + fixed >= MAX_NEW) break;
+  let msg;
+  try {
+    msg = parseMessage(await get(url), url);
+  } catch (e) {
+    console.error(`Could not load ${url}: ${e.message}`);
+    continue;
+  }
+  if (!msg.num || !msg.date) { console.log(`Skip (could not read number/date): ${url}`); continue; }
+  if (have.has(msg.num)) continue;
+  const base = { id: "m-" + msg.num.replace("/", "-"), n: msg.num, date: msg.date, url };
+  try {
+    const s = await summarize(msg);
+    data.push({ ...base, ...s });
     console.log(`Added ${msg.num}: ${s.t}`);
   } catch (e) {
-    console.error(`Failed on ${url}: ${e.message}`);
+    data.push({ ...base, t: niceTitle(msg.title || `MARADMIN ${msg.num}`), cat: "Other", pending: true });
+    console.error(`Added ${msg.num} as pending (summary failed): ${e.message}`);
   }
+  have.add(msg.num); added++;
 }
 
 data.sort((a, b) => b.date.localeCompare(a.date) || parseInt(b.n) - parseInt(a.n));
 await writeFile(DATA, JSON.stringify(data, null, 2) + "\n");
-console.log(`Done. ${added} new message(s).`);
+console.log(`Done. ${added} new, ${fixed} pending summaries filled in.`);
