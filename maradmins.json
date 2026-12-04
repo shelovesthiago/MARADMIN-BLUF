@@ -1,0 +1,138 @@
+[
+  {
+    "id": "m-413-26",
+    "n": "413/26",
+    "date": "2026-09-14",
+    "cat": "Family",
+    "t": "Update on reimbursement of spouse relicensing, recertification and business costs",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4600361/update-on-reimbursement-of-qualifying-spouse-relicensingrecertification-costs-a/",
+    "sum": "If you PCS and your spouse has to get relicensed or move their business, the Marine Corps will pay you back up to $1,000 for licensing costs and up to $1,000 for business costs.",
+    "who": "Active duty and Active Reserve Marines who PCS with their spouse to a new state, territory or OCONUS base",
+    "act": "Submit a NAVMC 11116 through IPAC with your PCS orders, DD 1351-2 and receipts.",
+    "action": true,
+    "dl": null,
+    "dlText": "Within 24 months",
+    "dlSub": "of your PCS orders' effective date",
+    "pts": [
+      "The spouse must get licensed or certified in the same profession at the new duty station, or move a business they already owned.",
+      "Licensing costs count for orders executed after 1 Oct 2022. Business costs count for orders issued on or after 22 Dec 2023.",
+      "Bring the old license or proof of the business, the new license, and receipts for every fee you claim.",
+      "Failed license attempts, travel to a testing site, and separation or retirement orders don't qualify.",
+      "The payment shows up as a credit on your pay. The program runs through 31 Dec 2029.",
+      "This replaces MARADMIN 074/25."
+    ],
+    "brief": "Married Marines, listen up. If you PCS'd and your spouse had to get relicensed or move their business, you can get up to a thousand dollars back for licensing and another thousand for business costs. Take your orders, your DD 1351-2 and the receipts to IPAC. You've got 24 months from your PCS to file. Your local Family Member Employment Assistance office can help."
+  },
+  {
+    "id": "m-411-26",
+    "n": "411/26",
+    "date": "2026-09-11",
+    "cat": "Career",
+    "t": "Second round of the USMC Innovation Challenge",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4598975/announcement-of-the-second-round-of-the-usmc-innovation-challenge/",
+    "sum": "Round two of the USMC Innovation Challenge is open. This round wants Power Platform tools that make Commanding General's Inspection Program (CGIP) functional areas easier to manage.",
+    "who": "Any Marine or DON civilian. Sponsors must be O-4 or E-8 and above.",
+    "act": "Optional: register on the Innovation Challenge portal, build a team, and submit a solution.",
+    "action": false,
+    "dl": null,
+    "dlText": "No set deadline",
+    "dlSub": "Timelines will be posted on the portal",
+    "pts": [
+      "Round two focuses on CGIP functional areas using the M365 Power Platform. Other topics are accepted but get lower priority.",
+      "The challenge runs on the unclassified network only.",
+      "Commands can submit problems for teams to solve.",
+      "Awards and money are decided by the USMC Innovation Council and depend on funding.",
+      "Anything you build for the challenge becomes Marine Corps property."
+    ],
+    "brief": "If you're good with Power Apps or Excel automation, round two of the Innovation Challenge is open. The focus is making CGIP inspections easier. Sign up on the portal, build a team, and get a major or first sergeant to sponsor you. There could be awards and money, but whatever you build belongs to the Marine Corps."
+  },
+  {
+    "id": "m-402-26",
+    "n": "402/26",
+    "date": "2026-08-28",
+    "cat": "Uniforms",
+    "t": "Wear of class rings in uniforms",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4584800/wear-of-class-rings-in-uniforms/",
+    "sum": "You can now wear a college or commissioning-source class ring together with your wedding ring in uniform. The change took effect immediately.",
+    "who": "All Marines",
+    "act": "Nothing required. This is for your information.",
+    "action": false,
+    "dl": null,
+    "dlText": "None",
+    "dlSub": "In effect now",
+    "pts": [
+      "The usual rule is still one inconspicuous ring per hand.",
+      "The exception is a wedding ring worn with an engagement ring or with a class ring on the same finger. That counts as one ring.",
+      "Rings go at the base of the finger.",
+      "This updates paragraph 1004.5.a of the uniform regulations (MCO 1020.34H)."
+    ],
+    "brief": "Quick uniform update: you can now wear your college or academy class ring with your wedding ring. Both on the same finger count as one ring. Otherwise it's still one ring per hand, and keep it low-key."
+  },
+  {
+    "id": "m-393-26",
+    "n": "393/26",
+    "date": "2026-08-25",
+    "cat": "Admin",
+    "t": "Identity proofing and vetting for CAC issuance",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4582658/identity-proofing-and-vetting-for-common-access-card-cac-issuance/",
+    "sum": "About 21,584 Marines' DEERS records were still missing identity documents as of July 2026. If yours is one of them, your CAC could be cancelled until you fix it.",
+    "who": "Marines who got an email from DMDC (sent since Jan 2026) saying their DEERS record is missing ID documents",
+    "act": "Go to a RAPIDS/ID card office in person with 2 original ID documents and have them scanned into DEERS.",
+    "action": true,
+    "dl": null,
+    "dlText": "No set date",
+    "dlSub": "Your CAC is at risk until you fix it",
+    "pts": [
+      "You need two original, unexpired IDs. At least one must be a government photo ID, and your CAC doesn't count.",
+      "Passports, birth certificates and driver's licenses are on the approved list at cac.mil.",
+      "If your IDs show different names, bring proof of the name change.",
+      "DMDC sent the notices to the government or personal email listed in DEERS, so check both."
+    ],
+    "brief": "Check your email, both your government and personal accounts, for a message from DMDC. Over 20,000 Marines are missing ID documents in DEERS, and their CACs can get cancelled. If you got that email, go to the ID card office with two original IDs, like a passport and a driver's license. Your CAC doesn't count. Don't wait until your CAC stops working."
+  },
+  {
+    "id": "m-384-26",
+    "n": "384/26",
+    "date": "2026-08-21",
+    "cat": "Training",
+    "t": "Implementation of mandatory annual mask fit testing",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4580086/implementation-of-mandatory-annual-mask-fit-testing/",
+    "sum": "Every Marine now has to pass a gas mask fit and seal test every year. Going through the gas chamber (IPECE) counts, and you have to be clean-shaven where the mask seals.",
+    "who": "All Marines, active and reserve",
+    "act": "Complete a mask fit and seal test (or IPECE) each fiscal year, clean-shaven where the mask seals.",
+    "action": true,
+    "dl": null,
+    "dlText": "Once each fiscal year",
+    "dlSub": "Tracked in MCTIMS",
+    "pts": [
+      "The minimum is a negative pressure seal check in a correctly sized M50 or M53A1.",
+      "Passing IPECE (the gas chamber) counts as your fit test.",
+      "It's recorded in MCTIMS as \"Annual Mask Fit Training,\" marked TRAINED, UNTRAINED or FAILED.",
+      "If you didn't test in the last annual period, you show as FAILED.",
+      "Commanders had to submit compliance plans by 30 Sep 2026 for active duty units and 31 Dec 2026 for reserve units."
+    ],
+    "brief": "Everyone has to pass a mask fit and seal test every year now, and it gets tracked in MCTIMS. Going through the gas chamber counts. Show up clean-shaven, because no seal means no pass. Watch for chamber dates from your CBRN NCO and don't miss yours."
+  },
+  {
+    "id": "m-383-26",
+    "n": "383/26",
+    "date": "2026-08-21",
+    "cat": "Medical",
+    "t": "2026-27 influenza vaccine guidance",
+    "url": "https://www.marines.mil/News/Messages/Messages-Display/Article/4579805/2026-27-influenza-vaccine-guidance-for-active-and-reserve-components/",
+    "sum": "The flu shot is optional for most Marines this year. It's still required for specific groups, and those Marines need it by 15 December.",
+    "who": "Required: entry-level training, healthcare personnel with patient contact, Marines deploying where the theater requires it, MCSFR and CBIRF. Optional for everyone else.",
+    "act": "If you're in a required group, get vaccinated or have an approved exemption on file.",
+    "action": true,
+    "dl": "2026-12-15",
+    "dlSub": "Required active duty personnel",
+    "pts": [
+      "Most Marines can choose whether to get the shot this year.",
+      "If you join a unit that requires it, you have 30 days from your report date.",
+      "If you got it at a retail pharmacy, bring the date, vaccine name, manufacturer, lot number and expiration date by your next duty day.",
+      "FluMist you gave yourself from a pharmacy doesn't count.",
+      "Medical exemptions need a provider's sign-off. Religious exemptions follow SECNAVINST 1730.8B."
+    ],
+    "brief": "Flu shot update: for most of us it's optional this year. If you're CBIRF, Security Force Regiment, healthcare with patient contact, or deploying somewhere that requires it, you need it by 15 December. Got it at a pharmacy? Bring the lot number and paperwork by your next duty day."
+  }
+]
