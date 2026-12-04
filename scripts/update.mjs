@@ -131,6 +131,7 @@ Read the message and reply with ONLY a JSON object, no other text, with these fi
 "ranks": pay grades the message is about (who is eligible, affected or required), from ["E1","E2","E3","E4","E5","E6","E7","E8","E9","W1","W2","W3","W4","W5","O1","O2","O3","O4","O5","O6","O7","O8","O9","O10"], or ["All"].
 "mos": 4-digit MOS codes (e.g. "0311", "5711") or 2-digit occupational fields (e.g. "57"), or ["All"].
 "tagSure": true only if the message itself clearly limits who it applies to by rank or MOS (or clearly applies to everyone). false if you had to interpret vague wording.
+"acr": an object mapping every acronym or abbreviation used in the message to what it stands for, using the message's own definition when it gives one (e.g. {"LPE": "Logistics Plans and Engineering", "SOA": "Summary of Action"}). Skip ones you can't define with confidence.
 "brief": a 30-45 second script an NCO reads at formation. Plain spoken English, no jargon without explanation.
 
 Rules for "ranks" and "mos":
@@ -168,6 +169,8 @@ async function summarize(msg) {
   if (s.ranks.includes("All")) s.ranks = ["All"];
   if (s.mos.includes("All")) s.mos = ["All"];
   s.tagSure = s.tagSure !== false;
+  if (!s.acr || typeof s.acr !== "object" || Array.isArray(s.acr)) s.acr = {};
+  for (const [k, v] of Object.entries(s.acr)) if (!/^[A-Z][A-Z0-9&/]{1,9}$/.test(k) || typeof v !== "string" || v.length > 90) delete s.acr[k];
   return s;
 }
 
