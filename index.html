@@ -49,11 +49,11 @@ button,input,select{font:inherit}
 </style>
 <div class="unoff">Unofficial. Not affiliated with the USMC or DoD. Always read the original message.</div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home">
+  <a class="brand" href="/#home">
     <svg class="logo" width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0F1110" stroke="#2E332D" stroke-width="3"/><path d="M60 84V28M37 51l23-23 23 23" fill="none" stroke="#A9B97A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 98h64" fill="none" stroke="#E0A526" stroke-width="11" stroke-linecap="round"/></svg>
     <span><b>BLUF</b><small>Bottom line up front on every MARADMIN</small></span>
   </a>
-  <nav class="nav"><a href="#home" data-v="home">Messages</a><a href="#about" data-v="about">About</a></nav>
+  <nav class="nav"><a href="/#home" data-v="home">Messages</a><a href="/#about" data-v="about">About</a></nav>
 </div></header>
 
 <style>
@@ -80,14 +80,36 @@ button,input,select{font:inherit}
     <p>Every new MARADMIN boiled down to who it affects, what you need to do, and by when, plus a script you can read at formation.</p>
     <p class="sample">Real MARADMINs from marines.mil. These summaries are drafts, so check the original before you act.</p>
   </section>
-  <a class="feat" id="feat" href="#"></a>
+  <div class="finder">
+    <label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search keyword or number" aria-label="Search messages" autocomplete="off"></label>
+    <div class="me">
+      <label class="fld"><span>My rank</span><select id="rank"><option value="">Any rank</option>
+        <optgroup label="Enlisted"><option value="E1">Pvt (E-1)</option><option value="E2">PFC (E-2)</option><option value="E3">LCpl (E-3)</option><option value="E4">Cpl (E-4)</option><option value="E5">Sgt (E-5)</option><option value="E6">SSgt (E-6)</option><option value="E7">GySgt (E-7)</option><option value="E8">MSgt / 1stSgt (E-8)</option><option value="E9">MGySgt / SgtMaj (E-9)</option></optgroup>
+        <optgroup label="Warrant officer"><option value="W1">WO (W-1)</option><option value="W2">CWO2 (W-2)</option><option value="W3">CWO3 (W-3)</option><option value="W4">CWO4 (W-4)</option><option value="W5">CWO5 (W-5)</option></optgroup>
+        <optgroup label="Officer"><option value="O1">2ndLt (O-1)</option><option value="O2">1stLt (O-2)</option><option value="O3">Capt (O-3)</option><option value="O4">Maj (O-4)</option><option value="O5">LtCol (O-5)</option><option value="O6">Col (O-6)</option><option value="O7">General officer (O-7+)</option></optgroup>
+      </select></label>
+      <label class="fld"><span>My MOS</span><input id="mos" inputmode="numeric" maxlength="4" placeholder="e.g. 5711" autocomplete="off"></label>
+      <label class="tog"><input type="checkbox" id="act"> Action required only</label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <a class="feat" id="feat" href="/#home"></a>
 
 <style>
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:36px 0 16px}
-.tools h2{font-size:22px;margin-right:auto}
-.search{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;width:min(320px,100%);font-size:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-@media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.tools{margin-top:28px}.tools h2{width:100%}.search{width:100%}}
+.finder{margin-top:24px;display:grid;gap:14px}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;color:var(--mute)}
+.sbox:focus-within{border-color:var(--olive)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font-size:17px;min-height:52px;outline:0}
+.me{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.fld select,.fld input{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 12px;min-height:44px;font-size:16px}
+.fld select{min-width:190px}.fld input{width:120px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.lh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:36px 0 14px}
+.lh h2{font-size:22px}#cnt{color:var(--mute);font-size:14px}
+.link{background:none;border:0;color:var(--olive2);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px;margin-left:auto}
+.applies{font-size:13px;color:var(--olive2)}
+@media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld select,.fld input{width:100%;min-width:0}.me .tog{grid-column:1/-1}.lh{margin-top:28px}}
 .chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#0F1110;font-weight:600}
 .tog{display:flex;align-items:center;gap:8px;color:var(--mute);min-height:44px;cursor:pointer}
@@ -104,12 +126,7 @@ button,input,select{font:inherit}
 .empty{color:var(--mute);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.due{text-align:left}}
 </style>
-  <div class="tools">
-    <h2>All messages</h2>
-    <label class="tog"><input type="checkbox" id="act"> Action required only</label>
-    <input class="search" id="q" type="search" placeholder="Search: TA, board, bonus…" aria-label="Search messages">
-  </div>
-  <div class="chips" id="chips"></div>
+  <div class="lh"><h2 id="lt">All messages</h2><span id="cnt"></span><button class="link" id="clr" hidden>Clear filters</button></div>
   <div class="list" id="list"></div>
 </main>
 
@@ -137,6 +154,28 @@ button,input,select{font:inherit}
 .brief p{margin:0;font-size:18px;line-height:1.6}
 .btn{background:var(--olive);color:#0F1110;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
 .btn.ghost{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;background:transparent;color:var(--olive2);border:1px solid var(--olive)}
+.orig{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 32px}
+.orig summary{cursor:pointer;padding:16px 20px;min-height:44px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.orig summary::-webkit-details-marker{display:none}
+.orig summary::after{content:"Show";color:var(--olive2);font-weight:500;font-size:14px}
+.orig[open] summary::after{content:"Hide"}
+.orig summary small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.otext{padding:4px 20px 20px;font-size:15px;line-height:1.6;color:#D3D6CF;border-top:1px solid var(--line)}
+.otext p{margin:12px 0;padding-left:calc(var(--d,0)*18px)}
+.otext p.oh b{color:var(--olive2)}
+.otext p.li{margin:4px 0;padding-left:18px;position:relative}.otext p.li::before{content:"";position:absolute;left:4px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--olive)}
+.otext p b{color:var(--ink)}
+.otext a{word-break:break-all}
+.share{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 32px}
+.share h2{font-size:18px;margin-bottom:10px}
+.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.slink{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px;display:flex;align-items:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;color:var(--olive2);overflow-wrap:anywhere}
+.qrwrap{margin-top:16px;display:none;gap:12px;justify-items:start}
+.qrwrap.on{display:grid}
+.qrimg{background:#fff;border-radius:12px;padding:12px;width:220px;height:220px}
+.qrimg svg{width:100%;height:100%;display:block}
+.qrwrap p{margin:0;color:var(--mute);font-size:14px}
+@media print{body.printqr *{visibility:hidden}body.printqr .qrwrap,body.printqr .qrwrap *{visibility:visible}body.printqr .qrwrap{position:absolute;left:0;top:0;display:grid}body.printqr .qrwrap .noprint{display:none}body.printqr .qrimg{width:3in;height:3in}body.printqr .qrwrap p{color:#000;font-size:14pt}}
 .src{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:14px}
 .src a{display:inline-flex;align-items:center;min-height:44px;text-align:center}
 </style>
@@ -176,67 +215,164 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 {
 let D=[];
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>parse(s).toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric"});
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 const left=s=>Math.round((parse(s)-today())/864e5);
 const leftTxt=s=>{const n=left(s);return n<0?"Past due":n===0?"Due today":n+" days left"};
 const dlHTML=m=>m.dl?`<strong>${fmt(m.dl)}</strong><span>${leftTxt(m.dl)}${m.dlSub?" · "+esc(m.dlSub):""}</span>`:`<strong style="font-size:19px">${esc(m.dlText)}</strong><span>${esc(m.dlSub||"")}</span>`;
+const slug=n=>String(n).replace("/","-");
+const shortUrl=m=>location.origin+"/"+slug(m.n);
+const store={get(k){try{return localStorage.getItem(k)||""}catch(_){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+const RANKS={E1:"Pvt",E2:"PFC",E3:"LCpl",E4:"Cpl",E5:"Sgt",E6:"SSgt",E7:"GySgt",E8:"MSgt/1stSgt",E9:"MGySgt/SgtMaj",W1:"WO",W2:"CWO2",W3:"CWO3",W4:"CWO4",W5:"CWO5",O1:"2ndLt",O2:"1stLt",O3:"Capt",O4:"Maj",O5:"LtCol",O6:"Col",O7:"BGen",O8:"MajGen",O9:"LtGen",O10:"Gen"};
 let cat="All";
-function init(){
-const cats=["All",...new Set(D.map(m=>m.cat||"Other"))];
-const f=D.find(m=>!m.pending)||D[0];
-if(!f){$("#list").innerHTML=`<div class="empty">No messages yet.</div>`;return}
-$("#feat").href="#"+f.id;
-$("#feat").innerHTML=f.pending?`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>The plain-English summary is being written. Tap to read the original.</p></div>`:`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
-<div class="box" style="grid-template-columns:minmax(0,1fr);margin:0"><div><h4>Who it affects</h4><p>${esc(f.who)}</p></div><div style="border-left:0;border-top:1px solid var(--line)"><h4>What to do</h4><p>${esc(f.act)}</p></div><div class="dl" style="border-left:0;border-top:1px solid var(--line)"><h4>Deadline</h4>${dlHTML(f)}</div></div>`;
-$("#chips").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
-list();route();
+
+/* ---------- filters ---------- */
+const all=a=>!a||!a.length||a.includes("All");
+function rankOK(m,R){if(!R||all(m.ranks))return true;if(R==="O7")return m.ranks.some(x=>/^O(7|8|9|10)$/.test(x));return m.ranks.includes(R)}
+function mosOK(m,M){if(!M||all(m.mos))return true;return m.mos.some(x=>x===M||(x.length===2&&M.startsWith(x))||(M.length===2&&x.startsWith(M)))}
+function hay(m){return m._h||(m._h=[m.t,m.sum,m.who,m.act,m.n,slug(m.n),m.cat,(m.pts||[]).join(" "),m.brief,m.orig].join(" ").toLowerCase())}
+function qOK(m,q){if(!q)return true;const nm=q.match(/^(\d{1,3})(?:[\/-](\d{2}))?$/);if(nm){const n=nm[1].padStart(3,"0");return m.n.startsWith(n)&&(!nm[2]||m.n.endsWith("/"+nm[2]))}return q.split(/\s+/).every(w=>hay(m).includes(w))}
+function rankRanges(rs){
+  const out=[];
+  for(const p of ["E","W","O"]){
+    const ns=rs.filter(x=>x[0]===p).map(x=>+x.slice(1)).sort((a,b)=>a-b);
+    let i=0;
+    while(i<ns.length){let j=i;while(j+1<ns.length&&ns[j+1]===ns[j]+1)j++;
+      const a=RANKS[p+ns[i]],b=RANKS[p+ns[j]];out.push(i===j?a:a+"–"+b);i=j+1}
+  }
+  return out.join(", ");
 }
+function applies(m){
+  const r=all(m.ranks)?"All ranks":rankRanges(m.ranks);
+  const s=all(m.mos)?"all MOSs":"MOS "+m.mos.map(x=>x.length===2?x+"xx":x).join(", ");
+  return `${r} · ${s}`;
+}
+function state(){return{q:$("#q").value.trim().toLowerCase(),R:$("#rank").value,M:$("#mos").value.replace(/\D/g,""),a:$("#act").checked}}
+
+/* ---------- home ---------- */
 function badge(m){return m.pending?`<span class="bdg wait">Summary coming</span>`:m.action?`<span class="bdg act">Action required</span>`:`<span class="bdg info">Info only</span>`}
 function due(m){
   if(m.pending)return `<div class="due none"><b>See original</b></div>`;
   return m.dl?`<div class="due"><b>${fmt(m.dl)}</b><span>${leftTxt(m.dl)}</span></div>`:`<div class="due none"><b>${esc(m.dlText||"")}</b><span>${esc(m.dlSub||"")}</span></div>`;
 }
+function feat(){
+  const f=D.find(m=>!m.pending)||D[0];if(!f)return;
+  $("#feat").href="/#"+f.id;
+  $("#feat").innerHTML=f.pending?`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>The plain-English summary is being written. Tap to read the original.</p></div>`:`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
+<div class="box" style="grid-template-columns:minmax(0,1fr);margin:0"><div><h4>Who it affects</h4><p>${esc(f.who)}</p></div><div style="border-left:0;border-top:1px solid var(--line)"><h4>What to do</h4><p>${esc(f.act)}</p></div><div class="dl" style="border-left:0;border-top:1px solid var(--line)"><h4>Deadline</h4>${dlHTML(f)}</div></div>`;
+}
 function list(){
-  const q=$("#q").value.trim().toLowerCase(),a=$("#act").checked;
-  const r=D.filter(m=>(cat==="All"||(m.cat||"Other")===cat)&&(!a||m.action===true)&&(!q||[m.t,m.sum,m.who,m.n].join(" ").toLowerCase().includes(q)));
-  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div><h3>${esc(m.t)}</h3><p>${m.pending?"Plain-English summary coming soon.":esc(m.who)}</p></div>${due(m)}</a>`).join(""):`<div class="empty">No messages match. Try a different search or category.</div>`;
+  const {q,R,M,a}=state();
+  const active=!!(q||R||M||a||cat!=="All");
+  const r=D.filter(m=>(cat==="All"||(m.cat||"Other")===cat)&&(!a||m.action===true)&&rankOK(m,R)&&mosOK(m,M)&&qOK(m,q));
+  $("#feat").style.display=active?"none":"";
+  $("#clr").hidden=!active;
+  const who=[R&&RANKS[R],M&&M.length>=2&&"MOS "+M].filter(Boolean).join(" · ");
+  $("#lt").textContent=q?"Search results":who?"Messages for "+who:"All messages";
+  $("#cnt").textContent=r.length+(r.length===1?" message":" messages");
+  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="/#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div><h3>${esc(m.t)}</h3><p>${m.pending?"Plain-English summary coming soon.":esc(m.who)}</p></div>${due(m)}</a>`).join(""):`<div class="empty">No messages match. Try another word, or clear the filters.</div>`;
+}
+function chips(){
+  const cats=["All",...new Set(D.map(m=>m.cat||"Other"))];
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
-$("#q").addEventListener("input",list);$("#act").addEventListener("change",list);
+let qt;$("#q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(list,120)});
+$("#act").addEventListener("change",list);
+$("#rank").addEventListener("change",()=>{store.set("bluf-rank",$("#rank").value);list()});
+$("#mos").addEventListener("input",()=>{const v=$("#mos").value.replace(/\D/g,"").slice(0,4);$("#mos").value=v;store.set("bluf-mos",v);list()});
+$("#clr").addEventListener("click",()=>{$("#q").value="";$("#act").checked=false;$("#rank").value="";$("#mos").value="";store.set("bluf-rank","");store.set("bluf-mos","");cat="All";chips();list()});
+
+/* ---------- original message formatting ---------- */
+function linkify(s){
+  return s
+    .replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:)\]])/gi,'<a href="$1" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(www\.[^\s<]+[^\s<.,;:)\]])/gi,'$1<a href="https://$2" rel="noopener">$2</a>')
+    .replace(/\b([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})\b/gi,'<a href="mailto:$1">$1</a>')
+    .replace(/\bMARADMIN(?:S)?\s+(\d{3})[\/-](\d{2})\b/g,(x,a,b)=>{const id="m-"+a+"-"+b;return D.some(m=>m.id===id)?`<a href="/#${id}">${x}</a>`:`<a href="https://www.marines.mil/News/Messages/MARADMINS/">${x}</a>`});
+}
+function fmtOrig(t){
+  const H="MSGID|SUBJ|REF|AMPN|NARR|POC|GENTEXT|RMKS|PASSING INSTRUCTIONS";
+  const NUM=/^(\d{1,2}\.(?:[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?|\d{1,2}\.)*)\s+(.*)$/;
+  let s=String(t).replace(/\r/g,"").replace(/\t/g,"  ");
+  s=s.replace(new RegExp("(//)[ ]*(?=("+H+")/)","g"),"$1\n");
+  s=s.replace(/(GENTEXT\/[A-Z ]+\/)\s*(?=\d{1,2}\.)/g,"$1\n");
+  s=s.replace(/([^\n]) +(?=\d{1,2}\.(?:[A-Za-z]\.|\(\d{1,2}\)\.?|\([a-z]\)\.?|\d{1,2}\.)*\s+[A-Z(])/g,"$1\n");
+  const blocks=[];let cur=null;
+  for(const raw of s.split("\n")){
+    if(!raw.trim()){cur=null;continue}
+    const ind=/^\s{2,}/.test(raw),line=raw.trim();
+    const starts=ind||new RegExp("^("+H+")/").test(line)||NUM.test(line)||/^Note \d+:/i.test(line)||/^MARADMINS? \d{3}\/\d{2}\b/.test(line)||/^(UNCLASSIFIED|[RPOZ] \d{6}Z)/.test(line);
+    if(!cur||starts){cur={ind,text:line};blocks.push(cur)}else cur.text+=" "+line;
+  }
+  return blocks.map(b=>{
+    const x=b.text,head=x.match(new RegExp("^("+H+")/(.*)$")),num=x.match(NUM);
+    if(head)return `<p class="oh"><b>${head[1]}/</b>${linkify(esc(head[2]))}</p>`;
+    if(num){const d=Math.max(0,Math.min(3,(num[1].match(/[.(]/g)||[]).length-1));return `<p style="--d:${d}"><b>${esc(num[1])}</b> ${linkify(esc(num[2]))}</p>`}
+    if(b.ind)return `<p class="li">${linkify(esc(x))}</p>`;
+    return `<p>${linkify(esc(x))}</p>`;
+  }).join("");
+}
+
+/* ---------- QR ---------- */
+let qrLib=null;
+function loadQR(){return qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";s.onload=ok;s.onerror=()=>{qrLib=null;no()};document.head.appendChild(s)}))}
+async function showQR(m){
+  const w=$("#qrw");w.classList.add("on");$("#qri").textContent="Loading…";
+  try{await loadQR();const q=qrcode(0,"M");q.addData(shortUrl(m));q.make();$("#qri").innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+  catch(_){$("#qri").textContent="QR code couldn't load. Check your connection and try again."}
+}
+
+/* ---------- detail ---------- */
 function detail(m){
-  const head=`<a class="back" href="#home">← All messages</a>
+  const head=`<a class="back" href="/#home">← All messages</a>
   <div class="meta"><span class="mono num">MARADMIN ${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div>
   <h1>${esc(m.t)}</h1>`;
   const src=`<a class="btn ghost" style="text-decoration:none" href="${esc(m.url)}">Read MARADMIN ${esc(m.n)} on marines.mil</a>`;
+  const orig=`<details class="orig"><summary><span>Full original message<small>${m.orig?"Exactly as published, spaced out so it's easier to read":"Not loaded yet. Use the marines.mil link for now."}</small></span></summary><div class="otext">${m.orig?fmtOrig(m.orig):`<p>The original text will show here after the next update.</p>`}</div></details>`;
+  const share=`<section class="share"><h2>Share this message</h2><div class="srow"><span class="slink" id="sl">${esc(shortUrl(m).replace(/^https?:\/\//,""))}</span><button class="btn" id="cl">Copy link</button><button class="btn ghost" id="qb">QR code</button></div>
+  <div class="qrwrap" id="qrw"><div class="qrimg" id="qri"></div><p>MARADMIN ${esc(m.n)}: ${esc(m.t)}</p><p>${esc(shortUrl(m).replace(/^https?:\/\//,""))}</p><button class="btn ghost noprint" id="pr">Print QR code</button></div></section>`;
   if(m.pending){
-    $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`;
-    return;
-  }
-  const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
-  $("#det").innerHTML=head+`
+    $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`+orig+share;
+  }else{
+    const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
+    $("#det").innerHTML=head+`<p class="applies">Applies to: ${esc(applies(m))}</p>
   <div class="box"><div><h4>Who it affects</h4><p>${esc(m.who)}</p></div><div><h4>What to do</h4><p>${esc(m.act)}</p></div>
   <div class="dl"><h4>Deadline</h4>${dlHTML(m)}</div></div>
   <section class="sec"><h2>Bottom line</h2><p>${esc(m.sum)}</p></section>
-  <section class="sec"><h2>Key points</h2><ul>${m.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
+  <section class="sec"><h2>Key points</h2><ul>${(m.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
   <section class="sec"><div class="brief"><div class="bh"><h2 style="margin:0">Formation brief</h2><span>About ${secs} seconds to read aloud</span></div><p id="bt">${esc(m.brief)}</p>
-  <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>
+  <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>`+orig+share+`
   <div class="src">${src}<span>AI summary. It can be wrong, so check the original before you act.</span></div>`;
-  $("#cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(m.brief);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the text to copy"}});
+    $("#cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(m.brief);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the text to copy"}});
+  }
+  $("#cl").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(shortUrl(m));e.target.textContent="Copied"}catch(_){e.target.textContent="Select the link to copy"}});
+  $("#qb").addEventListener("click",()=>showQR(m));
+  $("#pr").addEventListener("click",()=>{document.body.classList.add("printqr");try{window.print()}finally{setTimeout(()=>document.body.classList.remove("printqr"),500)}});
 }
+
+/* ---------- routing ---------- */
 function route(){
-  const h=location.hash.slice(1)||"home",m=D.find(x=>x.id===h);
+  const pm=location.pathname.match(/^\/(\d{3})-(\d{2})\/?$/);
+  let h=location.hash.slice(1);
+  if(!h&&pm)h="m-"+pm[1]+"-"+pm[2];
+  h=h||"home";
+  const m=D.find(x=>x.id===h);
   const v=m?"detail":(h==="about"?"about":"home");
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v));
-  document.querySelectorAll(".nav a").forEach(a=>a.toggleAttribute("aria-current",(a.dataset.v===v)||(v==="detail"&&a.dataset.v==="home")));
-  document.querySelectorAll(".nav a[aria-current]").forEach(a=>a.setAttribute("aria-current","page"));
-  if(m)detail(m);
+  document.querySelectorAll(".nav a").forEach(a=>{const on=a.dataset.v===v||(v==="detail"&&a.dataset.v==="home");on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  if(m){detail(m);document.title="MARADMIN "+m.n+" · BLUF"}else document.title="BLUF";
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
-fetch("data/maradmins.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d.sort((a,b)=>b.date.localeCompare(a.date)||parseInt(b.n)-parseInt(a.n));init()}).catch(()=>{$("#list").innerHTML=`<div class="empty">Could not load messages. Try refreshing.</div>`;route()});
+$("#rank").value=store.get("bluf-rank");$("#mos").value=store.get("bluf-mos");
+fetch("/data/maradmins.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  D=d.sort((a,b)=>b.date.localeCompare(a.date)||parseInt(b.n)-parseInt(a.n));
+  if(!D.length){$("#list").innerHTML=`<div class="empty">No messages yet.</div>`;route();return}
+  feat();chips();list();route();
+}).catch(()=>{$("#list").innerHTML=`<div class="empty">Could not load messages. Try refreshing.</div>`;route()});
 }
 </script>
 </body>
