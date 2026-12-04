@@ -1,0 +1,82 @@
+{
+  "updated": "2026-12-04",
+  "stations": [
+    {
+      "id": "lejeune",
+      "name": "Camp Lejeune / MCAS New River",
+      "area": "Jacksonville, NC (Onslow County)",
+      "orgs": [
+        {
+          "name": "MCCS Lejeune\u2013New River volunteer opportunities",
+          "where": "On base",
+          "type": "Youth sports, base schools, special events",
+          "what": "MCCS posts openings for coaching youth sports, helping at base schools, special events and community support.",
+          "how": "Sign up at the volunteer office, through a volunteer coordinator, or on the MCCS page.",
+          "link": "https://lejeunenewriver.usmc-mccs.org/marine-family-support/volunteer-opportunities"
+        },
+        {
+          "name": "Single Marine Program (SMP) volunteer calendar",
+          "where": "On and off base",
+          "type": "Single and unaccompanied Marines",
+          "what": "SMP runs a calendar of volunteer events on and off base, built for Marines in the barracks.",
+          "how": "Check the SMP volunteer page for the current calendar.",
+          "link": "https://lejeunenewriver.usmc-mccs.org/marine-family-support/single-marine-program/smp-volunteer-opportunities"
+        },
+        {
+          "name": "American Red Cross at Naval Medical Center Camp Lejeune",
+          "where": "On base",
+          "type": "Hospital and clinics, dental assistant program",
+          "what": "Volunteer at the Naval Medical Center and its branch clinics. They also run a two-week, full-time Volunteer Dental Assistant Program.",
+          "how": "Attend volunteer orientation on the third Thursday of each month at the Red Cross main office. Military ID and age 15+ required.",
+          "phone": "910-451-2173",
+          "link": "https://camp-lejeune.tricare.mil/About-Us/Staff/Medical-Center-Volunteers"
+        },
+        {
+          "name": "Volunteer Onslow (United Way of Onslow County)",
+          "where": "Off base",
+          "type": "Matches you with local nonprofits",
+          "what": "A clearinghouse that connects volunteers with nonprofits across Onslow County: one-time events, ongoing roles and skills-based projects.",
+          "how": "Browse current openings on the Volunteer Onslow board. Many local nonprofits, including NMCRS Camp Lejeune, post needs there.",
+          "address": "8 Ruth Street, Jacksonville, NC",
+          "link": "https://uwonslow.galaxydigital.com/need/"
+        },
+        {
+          "name": "Onslow Community Outreach",
+          "where": "Off base",
+          "type": "Soup kitchen, shelter, free clinic",
+          "what": "Runs a soup kitchen, homeless shelter, free medical and dental clinics, and the Christmas Cheer program in Jacksonville.",
+          "how": "Contact them through their site.",
+          "link": "https://www.onslowco.org"
+        },
+        {
+          "name": "Jacksonville/Onslow Habitat for Humanity",
+          "where": "Off base",
+          "type": "Building and repairing homes",
+          "what": "Builds and repairs homes for families in Onslow County. Good for a section or team event.",
+          "how": "Contact them about build days.",
+          "address": "1909 Lejeune Blvd., Jacksonville, NC",
+          "link": "https://www.idealist.org/en/nonprofit/cf499986dcef4c2ab602587ab52fe0d8-jacksonvilleonslow-habitat-for-humanity-jacksonville"
+        },
+        {
+          "name": "Navy-Marine Corps Relief Society, Camp Lejeune",
+          "where": "On base",
+          "type": "Helping Marines and families",
+          "what": "NMCRS uses volunteers to help Marines and families with financial assistance and education programs.",
+          "how": "Visit nmcrs.org or check the Volunteer Onslow board for Camp Lejeune NMCRS openings.",
+          "link": "https://www.nmcrs.org/"
+        }
+      ]
+    }
+  ],
+  "coming": [
+    "Camp Pendleton",
+    "MCB Quantico",
+    "MCAS Cherry Point",
+    "Twentynine Palms",
+    "MCB Hawaii",
+    "Okinawa",
+    "MCAS Miramar",
+    "MCRD Parris Island",
+    "MCRD San Diego"
+  ]
+}
