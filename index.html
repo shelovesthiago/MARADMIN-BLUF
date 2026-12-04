@@ -116,6 +116,7 @@ button,input,select{font:inherit}
 .lh h2{font-size:22px}#cnt{color:var(--mute);font-size:14px}
 .link{background:none;border:0;color:var(--olive2);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px;margin-left:auto}
 .applies{font-size:13px;color:var(--olive2)}
+.unsure{display:block;color:#E9C46A;margin-top:2px}
 @media(max-width:560px){.tabs{margin-top:28px}.tab{padding:10px 12px}}
 @media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld select,.fld input{width:100%;min-width:0}.me .tog{grid-column:1/-1}.lh{margin-top:28px}}
 .chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
@@ -270,8 +271,8 @@ let cat="All";
 
 /* ---------- filters ---------- */
 const all=a=>!a||!a.length||a.includes("All");
-function rankOK(m,R){if(!R||all(m.ranks))return true;if(R==="O7")return m.ranks.some(x=>/^O(7|8|9|10)$/.test(x));return m.ranks.includes(R)}
-function mosOK(m,M){if(!M||all(m.mos))return true;return m.mos.some(x=>x===M||(x.length===2&&M.startsWith(x))||(M.length===2&&x.startsWith(M)))}
+function rankOK(m,R){if(!R||all(m.ranks)||m.tagSure===false)return true;if(R==="O7")return m.ranks.some(x=>/^O(7|8|9|10)$/.test(x));return m.ranks.includes(R)}
+function mosOK(m,M){if(!M||all(m.mos)||m.tagSure===false)return true;return m.mos.some(x=>x===M||(x.length===2&&M.startsWith(x))||(M.length===2&&x.startsWith(M)))}
 function hay(m){return m._h||(m._h=[m.t,m.sum,m.who,m.act,m.n,slug(m.n),m.cat,(m.pts||[]).join(" "),m.brief,m.orig].join(" ").toLowerCase())}
 function qOK(m,q){if(!q)return true;const nm=q.match(/^(\d{1,3})(?:[\/-](\d{2}))?$/);if(nm){const n=nm[1].padStart(3,"0");return m.n.startsWith(n)&&(!nm[2]||m.n.endsWith("/"+nm[2]))}return q.split(/\s+/).every(w=>hay(m).includes(w))}
 function rankRanges(rs){
@@ -447,7 +448,7 @@ function detail(m){
     $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`+poc+share+orig;
   }else{
     const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
-    $("#det").innerHTML=head+`<p class="applies">Applies to: ${esc(applies(m))}</p>
+    $("#det").innerHTML=head+`<p class="applies">${m.tagSure===false?`Probably applies to: ${esc(applies(m))}<span class="unsure">Not certain. Check the original to see if this applies to you.</span>`:`Applies to: ${esc(applies(m))}`}</p>
   <div class="box"><div><h4>Who it affects</h4><p>${esc(m.who)}</p></div><div><h4>What to do</h4><p>${esc(m.act)}</p></div>
   <div class="dl"><h4>Deadline</h4>${dlHTML(m)}</div></div>
   <section class="sec"><h2>Bottom line</h2><p>${esc(m.sum)}</p></section>
