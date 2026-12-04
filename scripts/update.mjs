@@ -76,6 +76,45 @@ function parseMessage(html, url) {
   return { num, date, title, body, orig, url };
 }
 
+// Occupational fields, so the AI maps job names to codes the same way every time.
+// Check this against the current MOS Manual (NAVMC 1200.1) now and then.
+const FIELDS = `01 Personnel and administration
+02 Intelligence (incl. geospatial)
+03 Infantry
+04 Logistics
+05 MAGTF plans
+06 Communications
+08 Field artillery
+11 Utilities
+13 Engineer, construction, facilities and equipment (incl. bulk fuel 1391, engineer equipment 1341/1345/1349, and 1321)
+17 Cyberspace operations
+18 Assault amphibious vehicle / armor
+21 Ground ordnance maintenance
+23 Ammunition (2311) and explosive ordnance disposal (EOD tech 2336, EOD officer 2305)
+26 Signals intelligence / ground electronic warfare
+27 Linguist
+28 Ground electronics maintenance
+30 Supply administration and operations
+31 Distribution management
+33 Food service
+34 Financial management
+35 Motor transport
+44 Legal services
+45 Communication strategy and operations (public affairs, combat camera)
+55 Music
+57 CBRN defense
+58 Military police and corrections
+59 Electronics maintenance
+60, 61, 62 Aircraft maintenance
+63, 64 Avionics
+65 Aviation ordnance
+66 Aviation logistics
+68 Meteorology and oceanography
+70 Airfield services
+72 Air control, air support, antiair warfare, air traffic control
+73 Enlisted flight crews / navigation
+75 Pilots and naval flight officers`;
+
 const PROMPT = msg => `You turn U.S. Marine Corps MARADMIN messages into plain English for junior Marines.
 Read the message and reply with ONLY a JSON object, no other text, with these fields:
 
@@ -89,9 +128,20 @@ Read the message and reply with ONLY a JSON object, no other text, with these fi
 "dlText": if dl is null, a 2-4 word deadline label (e.g. "None", "Within 24 months", "Once each fiscal year"); if dl is set, ""
 "dlSub": a few words of context for the deadline (e.g. "Required active duty personnel"), or ""
 "pts": 3-6 key points, each one plain sentence, with exact numbers, forms and dates from the message
-"ranks": pay grades this message applies to, from ["E1","E2","E3","E4","E5","E6","E7","E8","E9","W1","W2","W3","W4","W5","O1","O2","O3","O4","O5","O6","O7","O8","O9","O10"], or ["All"] if it applies to every rank. Use ranges the message names (e.g. "Sgt and below" = E1-E5).
-"mos": 4-digit MOS codes it applies to (e.g. "0311", "5711"), or 2-digit occupational fields (e.g. "57") when it covers a whole field, or ["All"]
+"ranks": pay grades the message is about (who is eligible, affected or required), from ["E1","E2","E3","E4","E5","E6","E7","E8","E9","W1","W2","W3","W4","W5","O1","O2","O3","O4","O5","O6","O7","O8","O9","O10"], or ["All"].
+"mos": 4-digit MOS codes (e.g. "0311", "5711") or 2-digit occupational fields (e.g. "57"), or ["All"].
+"tagSure": true only if the message itself clearly limits who it applies to by rank or MOS (or clearly applies to everyone). false if you had to interpret vague wording.
 "brief": a 30-45 second script an NCO reads at formation. Plain spoken English, no jargon without explanation.
+
+Rules for "ranks" and "mos":
+- Default to ["All"]. Only narrow when the message explicitly limits by rank, grade, MOS or job field.
+- Tag who the message is about (eligible, affected or required), not the staff who process it (S-1, IPAC, commands).
+- When a job field is named in words, use the field codes below. Use a 4-digit MOS only when the message names it or the field list gives it for that exact job. Never add MOSs the message doesn't cover.
+- Rank words: NCO = E4-E5, SNCO = E6-E9, "junior Marines" or "E-3 and below" = E1-E3, warrant officers = W1-W5, company grade = O1-O3, field grade = O4-O6, general officers = O7-O10. "Total Force", "active and reserve" or "all Marines" means ["All"].
+- If you're not sure, use ["All"] and set "tagSure" to false. Hiding a message from someone it applies to is worse than showing it to someone it doesn't.
+
+Occupational fields:
+${FIELDS}
 
 Rules: Only use facts in the message. Never guess dates, amounts or eligibility. Spell out acronyms the first time if a junior Marine might not know them.
 
@@ -115,6 +165,9 @@ async function summarize(msg) {
   if (!Array.isArray(s.mos) || !s.mos.length) s.mos = ["All"];
   s.mos = s.mos.map(String).filter(x => x === "All" || /^\d{2}(\d{2})?$/.test(x));
   if (!s.mos.length) s.mos = ["All"];
+  if (s.ranks.includes("All")) s.ranks = ["All"];
+  if (s.mos.includes("All")) s.mos = ["All"];
+  s.tagSure = s.tagSure !== false;
   return s;
 }
 
