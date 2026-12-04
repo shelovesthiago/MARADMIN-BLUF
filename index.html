@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BLUF</title>
 <meta name="description" content="BLUF: bottom line up front on every MARADMIN. Who it affects, what to do, and the deadline, in plain English. Unofficial.">
+<meta name="theme-color" content="#0B0D0C">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +20,8 @@
    LAYOUT: header, featured brief, filterable feed; detail and about views by hash. */
 :root{color-scheme:dark;--bg:#0F1110;--card:#1A1D1A;--card2:#222621;--line:#2E332D;--ink:#E8EAE4;--mute:#9BA197;--olive:#8A9A5B;--olive2:#A9B97A;--amber:#E0A526;--red:#D9644A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--olive2)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -31,17 +37,20 @@ button,input,select{font:inherit}
 .top{border-bottom:1px solid var(--line);background:#0B0D0C;position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
-.brand b{font-size:20px;letter-spacing:-.01em}
+.brand b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:21px;font-weight:600;letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:6px}
+.brand small{margin-top:4px}
 .brand small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 .nav{display:flex;gap:4px}
 .nav a{color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .nav a[aria-current=page]{color:var(--ink);background:var(--card)}
+.logo{flex:none}
+@media(max-width:560px){.brand small{display:none}.top .wrap{min-height:56px;gap:8px}.nav a{padding:10px 12px}}
 .unoff{background:#2A2410;color:#E9C46A;font-size:13px;text-align:center;padding:6px 16px}
 </style>
 <div class="unoff">Unofficial. Not affiliated with the USMC or DoD. Always read the original message.</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="#1A1D1A" stroke="#8A9A5B"/><path d="M8 12h18M8 17h13M8 22h9" stroke="#A9B97A" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="22" r="3" fill="#E0A526"/></svg>
+    <svg class="logo" width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0F1110" stroke="#2E332D" stroke-width="3"/><path d="M60 84V28M37 51l23-23 23 23" fill="none" stroke="#A9B97A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 98h64" fill="none" stroke="#E0A526" stroke-width="11" stroke-linecap="round"/></svg>
     <span><b>BLUF</b><small>Bottom line up front on every MARADMIN</small></span>
   </a>
   <nav class="nav"><a href="#home" data-v="home">Messages</a><a href="#about" data-v="about">About</a></nav>
@@ -76,6 +85,7 @@ button,input,select{font:inherit}
 .tools h2{font-size:22px;margin-right:auto}
 .search{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;width:min(320px,100%);font-size:16px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+@media(max-width:560px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.tools{margin-top:28px}.tools h2{width:100%}.search{width:100%}}
 .chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#0F1110;font-weight:600}
 .tog{display:flex;align-items:center;gap:8px;color:var(--mute);min-height:44px;cursor:pointer}
@@ -115,6 +125,7 @@ button,input,select{font:inherit}
 .box .dl span{display:block;font-size:14px;color:#D8C79A}
 .box .dl strong{display:block;font-size:24px;color:var(--amber);line-height:1.2}
 @media(max-width:680px){.box{grid-template-columns:minmax(0,1fr)}.box>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:560px){.brief p{font-size:17px}.brief{padding:16px}.box>div{padding:14px 16px}.box .dl strong{font-size:21px}.src .btn{width:100%;justify-content:center}.feat{padding:16px;gap:16px}.feat h2{font-size:23px}.det h1{font-size:28px}.row{padding:16px}.hero p{font-size:16px}}
 .sec{margin:0 0 32px}
 .sec h2{font-size:20px;margin-bottom:10px}
 .sec ul{margin:0;padding-left:20px}.sec li{margin:6px 0}
@@ -125,7 +136,7 @@ button,input,select{font:inherit}
 .btn{background:var(--olive);color:#0F1110;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--olive2);border:1px solid var(--olive)}
 .src{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:14px}
-.src a{display:inline-flex;align-items:center;min-height:44px}
+.src a{display:inline-flex;align-items:center;min-height:44px;text-align:center}
 </style>
 <main id="detail" class="view wrap"><article class="det" id="det"></article></main>
 
