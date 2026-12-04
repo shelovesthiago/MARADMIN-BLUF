@@ -17,6 +17,8 @@ Bottom line up front on every MARADMIN. BLUF turns new Marine Corps administrati
 - `data/maradmins.json`: every summarized message
 - `scripts/update.mjs`: the updater (no npm packages needed)
 - `.github/workflows/update.yml`: the 6-hour schedule
+- `vercel.json`: makes short links like `/585-26` open that message
+- Icons: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`
 
 ## Setup
 
