@@ -68,6 +68,8 @@ button,input,select{font:inherit}
 .feat p{color:#C9CDC4;margin:0}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
 .num{color:var(--olive2);font-size:14px}
+.bdg{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}.bdg.act{background:#3A2E0C;color:#F0C04A;border:1px solid #6B5416}.bdg.info{color:var(--mute);border:1px solid var(--line);font-weight:500}.bdg.wait{color:#B9C7E0;border:1px dashed #4A5568;font-weight:500}
+.pend{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;margin:8px 0 32px}.pend h2{font-size:20px;margin-bottom:8px}.pend p{color:#C9CDC4;margin:0 0 16px}@media(max-width:560px){.pend .btn{width:100%}}
 .tag{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--mute)}
 .new{background:var(--olive);color:#0F1110;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
@@ -134,7 +136,7 @@ button,input,select{font:inherit}
 .brief .bh span{color:var(--mute);font-size:14px}
 .brief p{margin:0;font-size:18px;line-height:1.6}
 .btn{background:var(--olive);color:#0F1110;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--olive2);border:1px solid var(--olive)}
+.btn.ghost{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;background:transparent;color:var(--olive2);border:1px solid var(--olive)}
 .src{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:14px}
 .src a{display:inline-flex;align-items:center;min-height:44px;text-align:center}
 </style>
@@ -183,35 +185,45 @@ const leftTxt=s=>{const n=left(s);return n<0?"Past due":n===0?"Due today":n+" da
 const dlHTML=m=>m.dl?`<strong>${fmt(m.dl)}</strong><span>${leftTxt(m.dl)}${m.dlSub?" · "+esc(m.dlSub):""}</span>`:`<strong style="font-size:19px">${esc(m.dlText)}</strong><span>${esc(m.dlSub||"")}</span>`;
 let cat="All";
 function init(){
-const cats=["All",...new Set(D.map(m=>m.cat))];
-const f=D[0];
+const cats=["All",...new Set(D.map(m=>m.cat||"Other"))];
+const f=D.find(m=>!m.pending)||D[0];
 if(!f){$("#list").innerHTML=`<div class="empty">No messages yet.</div>`;return}
 $("#feat").href="#"+f.id;
-$("#feat").innerHTML=`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span></div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
+$("#feat").innerHTML=f.pending?`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>The plain-English summary is being written. Tap to read the original.</p></div>`:`<div><div class="meta"><span class="new">Latest</span><span class="mono num">MARADMIN ${esc(f.n)}</span><span>${fmt(f.date)}</span>${badge(f)}</div><h2>${esc(f.t)}</h2><p>${esc(f.sum)}</p></div>
 <div class="box" style="grid-template-columns:minmax(0,1fr);margin:0"><div><h4>Who it affects</h4><p>${esc(f.who)}</p></div><div style="border-left:0;border-top:1px solid var(--line)"><h4>What to do</h4><p>${esc(f.act)}</p></div><div class="dl" style="border-left:0;border-top:1px solid var(--line)"><h4>Deadline</h4>${dlHTML(f)}</div></div>`;
 $("#chips").innerHTML=cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 list();route();
 }
+function badge(m){return m.pending?`<span class="bdg wait">Summary coming</span>`:m.action?`<span class="bdg act">Action required</span>`:`<span class="bdg info">Info only</span>`}
+function due(m){
+  if(m.pending)return `<div class="due none"><b>See original</b></div>`;
+  return m.dl?`<div class="due"><b>${fmt(m.dl)}</b><span>${leftTxt(m.dl)}</span></div>`:`<div class="due none"><b>${esc(m.dlText||"")}</b><span>${esc(m.dlSub||"")}</span></div>`;
+}
 function list(){
   const q=$("#q").value.trim().toLowerCase(),a=$("#act").checked;
-  const r=D.filter(m=>(cat==="All"||m.cat===cat)&&(!a||m.action)&&(!q||(m.t+m.sum+m.who+m.n).toLowerCase().includes(q)));
-  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span><span class="tag">${esc(m.cat)}</span></div><h3>${esc(m.t)}</h3><p>${esc(m.who)}</p></div>
-  <div class="due ${m.dl?"":"none"}">${m.dl?`<b>${fmt(m.dl)}</b><span>${leftTxt(m.dl)}</span>`:`<b>${esc(m.dlText)}</b><span>${m.action?"Action required":"Info only"}</span>`}</div></a>`).join(""):`<div class="empty">No messages match. Try a different search or category.</div>`;
+  const r=D.filter(m=>(cat==="All"||(m.cat||"Other")===cat)&&(!a||m.action===true)&&(!q||[m.t,m.sum,m.who,m.n].join(" ").toLowerCase().includes(q)));
+  $("#list").innerHTML=r.length?r.map(m=>`<a class="row" href="#${m.id}"><div><div class="meta"><span class="mono num">${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div><h3>${esc(m.t)}</h3><p>${m.pending?"Plain-English summary coming soon.":esc(m.who)}</p></div>${due(m)}</a>`).join(""):`<div class="empty">No messages match. Try a different search or category.</div>`;
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()});
 $("#q").addEventListener("input",list);$("#act").addEventListener("change",list);
 function detail(m){
+  const head=`<a class="back" href="#home">← All messages</a>
+  <div class="meta"><span class="mono num">MARADMIN ${esc(m.n)}</span><span>${fmt(m.date)}</span>${badge(m)}<span class="tag">${esc(m.cat||"Other")}</span></div>
+  <h1>${esc(m.t)}</h1>`;
+  const src=`<a class="btn ghost" style="text-decoration:none" href="${esc(m.url)}">Read MARADMIN ${esc(m.n)} on marines.mil</a>`;
+  if(m.pending){
+    $("#det").innerHTML=head+`<div class="pend"><h2>Summary coming</h2><p>The plain-English version of this message isn't ready yet. Summaries are usually added within 6 hours. Until then, read the original.</p>${src}</div>`;
+    return;
+  }
   const secs=Math.max(20,Math.round(m.brief.split(/\s+/).length/2.5));
-  $("#det").innerHTML=`<a class="back" href="#home">← All messages</a>
-  <div class="meta"><span class="mono num">MARADMIN ${esc(m.n)}</span><span>${fmt(m.date)}</span><span class="tag">${esc(m.cat)}</span></div>
-  <h1>${esc(m.t)}</h1>
+  $("#det").innerHTML=head+`
   <div class="box"><div><h4>Who it affects</h4><p>${esc(m.who)}</p></div><div><h4>What to do</h4><p>${esc(m.act)}</p></div>
   <div class="dl"><h4>Deadline</h4>${dlHTML(m)}</div></div>
   <section class="sec"><h2>Bottom line</h2><p>${esc(m.sum)}</p></section>
   <section class="sec"><h2>Key points</h2><ul>${m.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
   <section class="sec"><div class="brief"><div class="bh"><h2 style="margin:0">Formation brief</h2><span>About ${secs} seconds to read aloud</span></div><p id="bt">${esc(m.brief)}</p>
   <div style="margin-top:14px"><button class="btn" id="cp">Copy script</button></div></div></section>
-  <div class="src"><a class="btn ghost" style="text-decoration:none" href="${esc(m.url)}">Read MARADMIN ${esc(m.n)} on marines.mil</a><span>AI summary. It can be wrong, so check the original before you act.</span></div>`;
+  <div class="src">${src}<span>AI summary. It can be wrong, so check the original before you act.</span></div>`;
   $("#cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(m.brief);e.target.textContent="Copied"}catch(_){e.target.textContent="Select the text to copy"}});
 }
 function route(){
