@@ -25,14 +25,18 @@ jobs:
           BLUF_MODEL: ${{ vars.BLUF_MODEL }}
         run: node scripts/update.mjs
 
+      - name: Update cutting scores
+        continue-on-error: true
+        run: node scripts/cutting-scores.mjs
+
       - name: Commit changes
         run: |
-          if git diff --quiet data/maradmins.json; then
-            echo "No new messages."
+          if git diff --quiet data/; then
+            echo "Nothing new."
           else
             git config user.name "bluf-bot"
             git config user.email "bluf-bot@users.noreply.github.com"
-            git add data/maradmins.json
-            git commit -m "Add new MARADMINs"
+            git add data/
+            git commit -m "Update MARADMINs and cutting scores"
             git push
           fi
