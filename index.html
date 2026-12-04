@@ -43,6 +43,8 @@ button,input,select{font:inherit}
 .nav{display:flex;gap:4px}
 .nav a{color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .nav a[aria-current=page]{color:var(--ink);background:var(--card)}
+.nav svg{display:none}
+@media(max-width:700px){.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0B0D0C;border-top:1px solid var(--line);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}.nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:12px;padding:6px 4px;min-height:56px}.nav a[aria-current=page]{background:none;color:var(--amber)}.nav svg{display:block}body{padding-bottom:76px}}
 .logo{flex:none}
 @media(max-width:560px){.brand small{display:none}.top .wrap{min-height:56px;gap:8px}.nav a{padding:10px 12px}}
 .unoff{background:#2A2410;color:#E9C46A;font-size:13px;text-align:center;padding:6px 16px}
@@ -53,7 +55,7 @@ button,input,select{font:inherit}
     <svg class="logo" width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0F1110" stroke="#2E332D" stroke-width="3"/><path d="M60 84V28M37 51l23-23 23 23" fill="none" stroke="#A9B97A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 98h64" fill="none" stroke="#E0A526" stroke-width="11" stroke-linecap="round"/></svg>
     <span><b>BLUF</b><small>Bottom line up front on every MARADMIN</small></span>
   </a>
-  <nav class="nav"><a href="/#home" data-v="home">Messages</a><a href="/#about" data-v="about">About</a></nav>
+  <nav class="nav"><a href="/#home" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Messages</span></a><a href="/#scores" data-v="scores"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Scores</span></a><a href="/#volunteer" data-v="volunteer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Volunteer</span></a><a href="/#about" data-v="about"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>About</span></a></nav>
 </div></header>
 
 <style>
@@ -233,7 +235,51 @@ button,input,select{font:inherit}
 .warn{background:#231E0E;border:1px solid #5A4813;border-radius:12px;padding:18px 20px;color:#E9D7A5}
 @media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:22px 0 32px}
+abbr.ac{text-decoration:underline dotted 1.5px;text-decoration-color:var(--olive);text-underline-offset:3px;cursor:help}
+abbr.ac:focus-visible{outline:2px solid var(--amber);outline-offset:1px;border-radius:2px}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 24px));background:#F2F0E6;color:#16180F;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none}
+#tip b{font-family:"IBM Plex Mono",ui-monospace,monospace;margin-right:6px}
 </style>
+<style>
+.pg{padding:clamp(24px,4vw,48px) 0 64px;max-width:900px}
+.pg h1{font-size:clamp(30px,4.4vw,44px);margin-bottom:10px}
+.lede{color:var(--mute);font-size:17px;max-width:60ch;margin:0 0 22px}
+.note{color:var(--mute);font-size:14px;margin-top:24px;max-width:70ch}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.csbar{display:grid;gap:14px;margin-bottom:18px}
+.csres{background:var(--card);border:1px solid var(--olive);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.csres small{color:var(--mute);font-size:14px;display:block}
+.csres strong{display:block;font-size:clamp(40px,8vw,56px);line-height:1.05;color:var(--amber);margin:4px 0}
+.csres.closed strong{color:#E07A5F}
+.cst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.cst div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+.cst div b{font-weight:500;color:var(--olive2)}.cst .cl{color:#E07A5F}
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:18px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.vc h3{font-size:18px;line-height:1.25}
+.vc p{margin:0;color:#C9CDC4;font-size:15px}
+.vc .how{color:var(--mute);font-size:14px}
+.vc .ct{font-size:14px;color:var(--mute)}.vc .ct a{color:var(--olive2)}
+.vc .btn{margin-top:auto;align-self:flex-start;text-decoration:none}
+.vs select{min-width:min(100%,320px)}
+</style>
+<main id="scores" class="view wrap"><section class="pg">
+  <h1>Cutting scores</h1>
+  <p class="lede">Monthly corporal and sergeant cutting scores by MOS. Enter your MOS to see the score you need this month.</p>
+  <div class="csbar"><div class="seg" id="csg"></div><label class="fld"><span>Your MOS</span><input id="csm" inputmode="numeric" maxlength="4" placeholder="e.g. 5711" autocomplete="off"></label></div>
+  <div id="csr"></div>
+  <div class="cst" id="cst"></div>
+  <p class="note" id="csn"></p>
+</section></main>
+
+<main id="volunteer" class="view wrap"><section class="pg">
+  <h1>Volunteer near you</h1>
+  <p class="lede">Places to volunteer on and around your base, from official base pages and established local nonprofits.</p>
+  <label class="fld vs"><span>Duty station</span><select id="vsel"></select></label>
+  <div class="vgrid" id="vl"></div>
+  <p class="note">Listings are unofficial and aren't an endorsement of any organization. Details change, so confirm with the organization before you go. Volunteer hours can count toward the Military Outstanding Volunteer Service Medal. Ask your admin how your unit tracks them. A form to suggest places or request your base is coming soon.</p>
+</section></main>
+
 <main id="about" class="view wrap"><section class="about">
   <h1>About BLUF</h1>
   <p>MARADMINs are written for staff sections, not for the Marine who actually has to act on them. BLUF reads every new message and turns it into three things: who it affects, what they need to do, and the deadline. Each one also gets a short script an NCO can read out at formation.</p>
@@ -249,6 +295,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <p>Error reporting is coming in a later version. Each message page will have a "Report an error" button.</p>
 </section></main>
 
+<div id="tip" role="tooltip" hidden></div>
 <footer><div class="wrap">BLUF · Unofficial MARADMIN summaries · Source messages: <a href="https://www.marines.mil/News/Messages/MARADMINS/">marines.mil</a></div></footer>
 
 <script>
@@ -461,8 +508,81 @@ function detail(m){
   $("#sv").addEventListener("click",e=>{const b=e.currentTarget,on=!saved.has(m.id);on?saved.add(m.id):saved.delete(m.id);putSet("bluf-saved",saved);b.setAttribute("aria-pressed",on);b.innerHTML=(on?BM:BMO)+`<span>${on?"Saved":"Save"}</span>`;counts()});
   $("#cl").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(shortUrl(m));e.target.textContent="Copied"}catch(_){e.target.textContent="Select the link to copy"}});
   $("#qb").addEventListener("click",()=>showQR(m));
+  document.querySelectorAll("#det .box p, #det .sec p, #det .sec li, #det .obody").forEach(el=>acrify(el,m.acr));
   $("#pr").addEventListener("click",()=>{document.body.classList.add("printqr");try{window.print()}finally{setTimeout(()=>document.body.classList.remove("printqr"),500)}});
 }
+
+/* ---------- acronyms ---------- */
+let GLOSS={};
+function acrify(root,extra){
+  const dict=Object.assign({},GLOSS,extra||{});
+  const keys=Object.keys(dict).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\&\/]/g,"\\$&"));
+  if(!keys.length||!root)return;
+  const re=new RegExp("(?<![A-Za-z0-9&])("+keys.join("|")+")(s)?(?![A-Za-z0-9&])","g");
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("a,abbr,h1,h2,h3,h4,button,summary,.onum")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+  for(const n of nodes){
+    const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))continue;re.lastIndex=0;
+    const f=document.createDocumentFragment();let i=0,m;
+    while((m=re.exec(t))){
+      const before=t.slice(Math.max(0,m.index-12),m.index);
+      if(m[1]==="DC"&&/washington,?\s*$/i.test(before))continue;
+      if(m[1]==="AR"&&/^\s?\d/.test(t.slice(m.index+2)))continue;
+      f.append(t.slice(i,m.index));
+      const a=document.createElement("abbr");a.className="ac";a.tabIndex=0;a.textContent=m[0];a.dataset.x=dict[m[1]];a.dataset.k=m[1];
+      f.append(a);i=m.index+m[0].length;
+    }
+    f.append(t.slice(i));n.replaceWith(f);
+  }
+}
+const tip=$("#tip");
+function showTip(el){
+  tip.innerHTML=`<b>${esc(el.dataset.k)}</b>${esc(el.dataset.x)}`;tip.hidden=false;
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.top-hh-8;
+  if(y<8)y=r.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px";
+}
+const hideTip=()=>{tip.hidden=true};
+document.addEventListener("mouseover",e=>{const a=e.target.closest("abbr.ac");a?showTip(a):hideTip()});
+document.addEventListener("focusin",e=>{const a=e.target.closest("abbr.ac");a?showTip(a):hideTip()});
+document.addEventListener("click",e=>{const a=e.target.closest("abbr.ac");a?showTip(a):hideTip()});
+addEventListener("scroll",hideTip,{passive:true});
+
+/* ---------- cutting scores ---------- */
+let CS=null,csIdx=0;
+function scores(){
+  const g=$("#csg"),r=$("#csr"),t=$("#cst"),n=$("#csn");
+  if(!$("#csm").value&&store.get("bluf-mos"))$("#csm").value=store.get("bluf-mos");
+  const src=CS&&CS.source?CS.source:"https://www.manpower.marines.mil/Divisions/Manpower-Management/Performance-Branch/Promotion-Section/Enlisted-Promotions/Sergeants-and-Below-Promotions/";
+  n.innerHTML=`Source: <a href="${esc(src)}">Manpower, Sergeant and Below Promotions</a>${CS&&CS.checked?` · checked ${fmt(CS.checked)}`:""}. Unofficial copy. The score in MCTFS is the one that counts, and your own JEPES score is in MOL. "Closed" means no promotions in that MOS this month.`;
+  if(!CS||!CS.sections||!CS.sections.length){g.innerHTML="";t.innerHTML="";r.innerHTML=`<div class="empty">Cutting scores will show here after the next update runs. Until then, use the Manpower link below.</div>`;return}
+  csIdx=Math.min(csIdx,CS.sections.length-1);
+  g.innerHTML=CS.sections.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===csIdx}">${esc([s.grade||"",s.comp,s.month].filter(Boolean).join(" · "))}</button>`).join("");
+  const s=CS.sections[csIdx],M=$("#csm").value.replace(/\D/g,"");
+  const fmtS=v=>v==="CLOSED"?"Closed":Number(v).toLocaleString("en-US");
+  if(M.length===4){
+    const row=s.rows.find(x=>x.mos===M);
+    r.innerHTML=row?`<div class="csres${row.score==="CLOSED"?" closed":""}"><small>${esc(s.grade?"To "+s.grade:s.title)} · ${esc(s.comp)} · ${esc(s.month)} · MOS ${esc(M)}</small><strong>${fmtS(row.score)}</strong><small>${row.score==="CLOSED"?"No promotions in this MOS this month.":"Your JEPES score needs to meet or beat this."}</small></div>`:`<div class="empty">MOS ${esc(M)} isn't on this list. Check the MOS, or pick another list above.</div>`;
+  }else r.innerHTML="";
+  const rows=M?s.rows.filter(x=>x.mos.startsWith(M)):s.rows;
+  t.innerHTML=rows.map(x=>`<div><b>${esc(x.mos)}</b><span class="${x.score==="CLOSED"?"cl":""}">${fmtS(x.score)}</span></div>`).join("");
+}
+$("#csg").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;csIdx=+b.dataset.i;scores()});
+$("#csm").addEventListener("input",()=>{const v=$("#csm").value.replace(/\D/g,"").slice(0,4);$("#csm").value=v;scores()});
+
+/* ---------- volunteer ---------- */
+let VOL=null;
+function volunteer(){
+  if(!VOL){$("#vl").innerHTML=`<div class="empty">Couldn't load the volunteer list. Try refreshing.</div>`;return}
+  const sel=$("#vsel");
+  if(!sel.options.length){
+    sel.innerHTML=VOL.stations.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")+(VOL.coming||[]).map(c=>`<option disabled>${esc(c)} (coming soon)</option>`).join("");
+    const saved=store.get("bluf-station");if(VOL.stations.some(s=>s.id===saved))sel.value=saved;
+  }
+  const st=VOL.stations.find(s=>s.id===sel.value)||VOL.stations[0];
+  $("#vl").innerHTML=st.orgs.map(o=>`<article class="vc"><div class="meta"><span class="tag">${esc(o.where)}</span><span>${esc(o.type)}</span></div><h3>${esc(o.name)}</h3><p>${esc(o.what)}</p><p class="how">${esc(o.how)}</p>${o.phone||o.address?`<p class="ct">${o.phone?`<a href="tel:${esc(o.phone.replace(/\D/g,""))}">${esc(o.phone)}</a>`:""}${o.phone&&o.address?" · ":""}${o.address?esc(o.address):""}</p>`:""}<a class="btn ghost" href="${esc(o.link)}" rel="noopener">Visit site</a></article>`).join("");
+}
+$("#vsel").addEventListener("change",()=>{store.set("bluf-station",$("#vsel").value);volunteer()});
 
 /* ---------- routing ---------- */
 function route(){
@@ -471,19 +591,23 @@ function route(){
   if(!h&&pm)h="m-"+pm[1]+"-"+pm[2];
   h=h||"home";
   const m=D.find(x=>x.id===h);
-  const v=m?"detail":(h==="about"?"about":"home");
+  const v=m?"detail":(["about","scores","volunteer"].includes(h)?h:"home");
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v));
   document.querySelectorAll(".nav a").forEach(a=>{const on=a.dataset.v===v||(v==="detail"&&a.dataset.v==="home");on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  if(m){detail(m);document.title="MARADMIN "+m.n+" · BLUF"}else{document.title="BLUF";if(D.length&&v==="home")list()}
+  hideTip();
+  if(m){detail(m);document.title="MARADMIN "+m.n+" · BLUF"}else{document.title=v==="scores"?"Cutting scores · BLUF":v==="volunteer"?"Volunteer · BLUF":"BLUF";if(D.length&&v==="home")list();if(v==="scores")scores();if(v==="volunteer")volunteer()}
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 $("#rank").value=store.get("bluf-rank");$("#mos").value=store.get("bluf-mos");
-fetch("/data/maradmins.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([getJSON("/data/maradmins.json"),getJSON("/data/acronyms.json"),getJSON("/data/cutting-scores.json"),getJSON("/data/volunteer.json")]).then(([d,a,c,v])=>{
+  GLOSS=a||{};CS=c;VOL=v;
+  if(!d){$("#list").innerHTML=`<div class="empty">Could not load messages. Try refreshing.</div>`;route();return}
   D=d.sort((a,b)=>b.date.localeCompare(a.date)||parseInt(b.n)-parseInt(a.n));
   if(!D.length){$("#list").innerHTML=`<div class="empty">No messages yet.</div>`;route();return}
   feat();chips();list();route();
-}).catch(()=>{$("#list").innerHTML=`<div class="empty">Could not load messages. Try refreshing.</div>`;route()});
+});
 }
 </script>
 </body>
